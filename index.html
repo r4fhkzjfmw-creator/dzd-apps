@@ -377,7 +377,9 @@
       <div class="dev-sub" style="min-height:28px;">تلفزيونات ال جي</div>
     </div>
     <div class="device-btn" onclick="selectDevice('browser', event)">
-      <div class="dev-icon" style="background:#1e1e1e;overflow:hidden;font-size:26px;">🌐</div>
+      <div class="dev-icon" style="overflow:hidden;">
+        <img src="img/dz-logo.png" style="width:46px;height:46px;object-fit:cover;border-radius:12px;" alt="DZD" loading="lazy">
+      </div>
       <div class="dev-name">المتصفح</div>
       <div class="dev-sub" style="min-height:28px;">شاهد من المتصفح مباشرة</div>
     </div>
@@ -439,6 +441,27 @@
       </div>
     </div>
 
+    <!-- Home -->
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="img/home.png" alt="Home" loading="lazy">
+        </div>
+        <div class="app-text">
+          <div class="app-name">Home</div>
+          <div class="app-store">متاح على Google Play</div>
+          <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الخادم: 1177</span>
+            <button onclick="navigator.clipboard.writeText('1177');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
+          </div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <a href="https://play.google.com/store/apps/details?id=com.codemaster.castora" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
+        <a href="#" class="app-btn video-btn" onclick="playVideo('https://res.cloudinary.com/l82er8t6/video/upload/v1784718963/IMG_9233_k84i9r_mt4nci.mov');return false;">▶ شاهد طريقة التفعيل</a>
+      </div>
+    </div>
+
     <div class="app-row">
       <div class="app-info">
         <div class="app-logo">
@@ -448,7 +471,7 @@
           <div class="app-name">Downloader</div>
           <div class="app-store">متاح على Google Play</div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
-            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">📥 كود التحميل: 8235119</span>
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">📥 كود: 8235119</span>
             <button onclick="navigator.clipboard.writeText('8235119');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
           </div>
         </div>
@@ -459,25 +482,26 @@
       </div>
     </div>
 
-    <!-- Home -->
     <div class="app-row">
       <div class="app-info">
         <div class="app-logo">
-          <img src="https://i.ibb.co/4GNfShY/IMG-9031.webp" alt="Home" loading="lazy">
+          <img src="https://i.ibb.co/4GNfShY/IMG-9031.webp" alt="Downloader" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:#e8611a;display:flex;align-items:center;justify-content:center;font-size:24px;\'>⬇</div>'">
         </div>
         <div class="app-text">
-          <div class="app-name">Home</div>
-          <div class="app-store">يُحمّل عن طريق تطبيق Downloader</div>
+          <div class="app-name">Downloader</div>
+          <div class="app-store">متاح على Google Play</div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
-            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">📥 كود التحميل: 444089</span>
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">📥 كود: 444089</span>
             <button onclick="navigator.clipboard.writeText('444089');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
           </div>
         </div>
       </div>
       <div class="app-actions">
-        <a href="https://play.google.com/store/apps/details/Downloader_by_AFTVnews?id=com.esaba.downloader&hl=ar" target="_blank" class="app-btn">⬇ تحميل Downloader</a>
+        <a href="https://play.google.com/store/apps/details/Downloader_by_AFTVnews?id=com.esaba.downloader&hl=ar" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
+        <a href="#" class="app-btn video-btn" onclick="playVideo('https://res.cloudinary.com/l82er8t6/video/upload/v1783620813/%D9%85%D8%B6%D8%BA%D9%88%D8%B7_h7izp9.mp4');return false;">▶ شاهد طريقة التفعيل</a>
       </div>
     </div>
+
 
   </div>
 
@@ -492,40 +516,26 @@
     <div class="app-row">
       <div class="app-info">
         <div class="app-logo">
-          <img src="https://i.ibb.co/gZXDrRTV/image.jpg" alt="20platform" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;\'>20P</div>'">
+          <img src="https://i.ibb.co/YF1Yc5tN/IMG-0993.jpg" alt="VAR Player" loading="lazy" onerror="this.parentElement.innerHTML='<div style='width:52px;height:52px;border-radius:13px;background:#141414;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#ff5555;'>VAR</div>'">
         </div>
         <div class="app-text">
-          <div class="app-name">20platform</div>
+          <div class="app-name">VAR Player</div>
           <div class="app-store">متاح على App Store</div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
-            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الخادم: 1177</span>
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الكود: 1177</span>
             <button onclick="navigator.clipboard.writeText('1177');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
           </div>
         </div>
       </div>
       <div class="app-actions">
-        <a href="https://apps.apple.com/sa/app/20-platform/id6502774600?l=ar" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
-        <a href="#" class="app-btn video-btn" onclick="playVideo('https://res.cloudinary.com/l82er8t6/video/upload/v1784718884/IMG_9853_xqyhr3.mov');return false;">▶ شاهد طريقة التفعيل</a>
-      </div>
-    </div>
-
-    <div class="app-row">
-      <div class="app-info">
-        <div class="app-logo">
-          <img src="https://i.ibb.co/ycPWNGvd/image.jpg" alt="Bplay" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;\'>BP</div>'">
+        <a href="https://apps.apple.com/sa/app/var-player-unlock-your-world/id6477530321?l=ar" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
+        <div style="width:100%;box-sizing:border-box;background:#151515;border:1px solid #2b2b2b;border-radius:10px;padding:10px 12px;margin-top:6px;text-align:right;line-height:1.9;">
+          <div style="font-size:11px;font-weight:800;color:#fff;margin-bottom:4px;">طريقة التفعيل</div>
+          <div style="font-size:10px;color:#cfcfcf;">الكود: <b style="color:#facc15;">1177</b></div>
+          <div style="font-size:10px;color:#cfcfcf;">خانة الرابط: <b style="color:#fff;">اسمك</b></div>
+          <div style="font-size:10px;color:#cfcfcf;">اسم المستخدم: <b style="color:#fff;">معلومات اشتراكك</b></div>
+          <div style="font-size:10px;color:#cfcfcf;">كلمة المرور: <b style="color:#fff;">معلومات اشتراكك</b></div>
         </div>
-        <div class="app-text">
-          <div class="app-name">Bplay</div>
-          <div class="app-store">متاح على App Store</div>
-          <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
-            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الخادم: 1177</span>
-            <button onclick="navigator.clipboard.writeText('1177');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
-          </div>
-        </div>
-      </div>
-      <div class="app-actions">
-        <a href="https://apps.apple.com/sa/app/bplay-one/id6789957152?l=ar" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
-        <a href="#" class="app-btn video-btn" onclick="playVideo('https://res.cloudinary.com/l82er8t6/video/upload/v1784718884/IMG_9853_xqyhr3.mov');return false;">▶ شاهد طريقة التفعيل</a>
       </div>
     </div>
 
@@ -555,6 +565,22 @@
       </div>
     </div>
 
+    <!-- Home (Microsoft Store) -->
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="img/home.png" alt="Home" loading="lazy">
+        </div>
+        <div class="app-text">
+          <div class="app-name">Home</div>
+          <div class="app-store">متاح على Microsoft Store</div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <a href="https://apps.microsoft.com/detail/9nqbm50s2sxb?ocid=webpdpshare" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
+      </div>
+    </div>
+
     <!-- NEXT+ -->
     <div class="app-row">
       <div class="app-info">
@@ -563,7 +589,7 @@
         </div>
         <div class="app-text">
           <div class="app-name">NEXT+</div>
-          <div class="app-store">للويندوز — تحميل مباشر</div>
+          <div class="app-store">متاح على Microsoft Store</div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
             <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الخادم: 1177</span>
             <button onclick="navigator.clipboard.writeText('1177');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
@@ -571,7 +597,7 @@
         </div>
       </div>
       <div class="app-actions">
-        <a href="https://apk.splayer.in/next.exe" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
+        <a href="https://apps.microsoft.com/store/detail/9NJ4BJMWTKC0?cid=DevShareMCLPCS" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
       </div>
     </div>
 
@@ -591,7 +617,7 @@
         </div>
       </div>
       <div class="app-actions">
-        <a href="https://apk.splayer.in/iPlay.exe" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
+        <a href="https://apks.splayer.in/windows/iplay.exe" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
         <a href="#" class="app-btn video-btn" onclick="showImage();return false;">📋 طريقة التثبيت</a>
       </div>
     </div>
@@ -606,44 +632,29 @@
       </div>
     </div>
 
-    <!-- NEXT+ القديم -->
     <div class="app-row">
       <div class="app-info">
         <div class="app-logo">
-          <img src="https://i.ibb.co/1gcy5xb/IMG-9220.jpg" alt="NEXT+" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:#8bc34a;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#000;\'>NX</div>'">
+          <img src="https://i.ibb.co/YF1Yc5tN/IMG-0993.jpg" alt="VAR Player" loading="lazy" onerror="this.parentElement.innerHTML='<div style='width:52px;height:52px;border-radius:13px;background:#141414;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#ff5555;'>VAR</div>'">
         </div>
         <div class="app-text">
-          <div class="app-name">NEXT+</div>
-          <div class="app-store">الإصدارات القديمة</div>
-          <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
-            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الخادم: 1177</span>
-            <button onclick="navigator.clipboard.writeText('1177');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
-          </div>
-        </div>
-      </div>
-      <div class="app-actions">
-        <a href="https://apk.splayer.in/next.dmg" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
-      </div>
-    </div>
-
-    <!-- 20platform -->
-    <div class="app-row">
-      <div class="app-info">
-        <div class="app-logo">
-          <img src="https://i.ibb.co/gZXDrRTV/image.jpg" alt="20platform" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;\'>20P</div>'">
-        </div>
-        <div class="app-text">
-          <div class="app-name">20platform</div>
+          <div class="app-name">VAR Player</div>
           <div class="app-store">متاح على App Store</div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
-            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الخادم: 1177</span>
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الكود: 1177</span>
             <button onclick="navigator.clipboard.writeText('1177');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
           </div>
         </div>
       </div>
       <div class="app-actions">
-        <a href="https://apps.apple.com/sa/app/20-platform/id6502774600?l=ar" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
-        <a href="#" class="app-btn video-btn" onclick="playVideo('https://res.cloudinary.com/l82er8t6/video/upload/v1784718884/IMG_9853_xqyhr3.mov');return false;">▶ شاهد طريقة التفعيل</a>
+        <a href="https://apps.apple.com/sa/app/var-player-unlock-your-world/id6477530321?l=ar" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
+        <div style="width:100%;box-sizing:border-box;background:#151515;border:1px solid #2b2b2b;border-radius:10px;padding:10px 12px;margin-top:6px;text-align:right;line-height:1.9;">
+          <div style="font-size:11px;font-weight:800;color:#fff;margin-bottom:4px;">طريقة التفعيل</div>
+          <div style="font-size:10px;color:#cfcfcf;">الكود: <b style="color:#facc15;">1177</b></div>
+          <div style="font-size:10px;color:#cfcfcf;">خانة الرابط: <b style="color:#fff;">اسمك</b></div>
+          <div style="font-size:10px;color:#cfcfcf;">اسم المستخدم: <b style="color:#fff;">معلومات اشتراكك</b></div>
+          <div style="font-size:10px;color:#cfcfcf;">كلمة المرور: <b style="color:#fff;">معلومات اشتراكك</b></div>
+        </div>
       </div>
     </div>
 
@@ -681,13 +692,15 @@
   <div class="apps-panel" id="panel-browser">
     <div class="apps-panel-header">
       <div class="apps-panel-title">
-        <span style="font-size:20px;">🌐</span> المشاهدة من المتصفح <span style="background:rgba(192,192,192,0.15);color:#c0c0c0;border:1px solid rgba(192,192,192,0.3);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:600;">Browser</span>
+        <img src="img/dz-logo.png" style="width:24px;height:24px;object-fit:cover;border-radius:6px;" loading="lazy"> المشاهدة من المتصفح <span style="background:rgba(192,192,192,0.15);color:#c0c0c0;border:1px solid rgba(192,192,192,0.3);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:600;">Browser</span>
       </div>
     </div>
 
     <div class="app-row">
       <div class="app-info">
-        <div class="app-logo" style="background:#1e1e1e;display:flex;align-items:center;justify-content:center;font-size:26px;">🌐</div>
+        <div class="app-logo">
+          <img src="img/dz-logo.png" alt="DZD" loading="lazy">
+        </div>
         <div class="app-text">
           <div class="app-name">المتصفح</div>
           <div class="app-store">بدون تحميل تطبيق، يشتغل من أي جهاز</div>
@@ -824,17 +837,6 @@
       </div>
     </div>
 
-    <div class="faq-item" onclick="toggleFaq(this)" style="background:#161616;border:1.5px solid #252525;border-radius:14px;padding:13px 16px;cursor:pointer;">
-      <div style="display:flex;align-items:center;justify-content:space-between;">
-        <span style="font-size:13px;font-weight:700;color:#fff;">ليش بعض التطبيقات يطلب اشتراك؟</span>
-        <span class="faq-arrow" style="color:#666;font-size:14px;transition:transform 0.25s;">‹</span>
-      </div>
-      <div class="faq-content" style="max-height:0;overflow:hidden;transition:max-height 0.3s ease;">
-        <div style="font-size:12px;color:#999;line-height:1.8;padding-top:10px;">
-          بعض التطبيقات مثل ibo Player تحتاج اشتراك منفصل لتفعيلها على جهازك، بينما تطبيقات ثانية متاحة مجاناً مباشرة.
-        </div>
-      </div>
-    </div>
 
   </div>
 </div>
