@@ -1741,6 +1741,8 @@
       o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+.2);
     }catch(e){} }
   window.dzSound=tick;
+  function unlock(){ try{ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==='suspended') ctx.resume(); var b=ctx.createBuffer(1,1,22050), src=ctx.createBufferSource(); src.buffer=b; src.connect(ctx.destination); src.start(0); }catch(e){} }
+  ['touchend','pointerdown','keydown'].forEach(function(ev){ document.addEventListener(ev,unlock,{once:true,passive:true}); });
   var sb=document.createElement('button'); sb.className='snd'; sb.type='button';
   function lbl(){ sb.textContent=on?'🔊':'🔇'; sb.setAttribute('aria-label',on?'إيقاف الأصوات':'تشغيل الأصوات'); }
   lbl();
