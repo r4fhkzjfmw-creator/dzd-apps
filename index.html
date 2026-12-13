@@ -1979,7 +1979,7 @@
   go.addEventListener('click',async function(){
     go.disabled=true; go.textContent='جاري الفحص…'; res.className='st-res'; setG(0); pg.textContent='البنق: …';
     try{
-      var p=await ping(); pg.textContent='البنق: '+(p==null?'—':p+'ms'+(p<20?' (ممتاز)':p<50?' (جيد)':' (مرتفع)'));
+      var p=await ping(); pg.textContent='البنق: '+(p==null?'—':p+'ms'+(p<60?' (ممتاز)':p<150?' (جيد)':' (مرتفع)'));
       var m=await down();
       var o;
       if(m>=50) o=['✅ ممتاز — تكفي لأعلى جودة (4K)','#4ade80','نتك يتحمل باقة TITAN بجودة 4K بدون تقطيع.','https://dzd-tv.com/dzd-titan/c664530915','شوف باقة TITAN'];
