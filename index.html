@@ -1365,7 +1365,7 @@
 
   var WA='966547293316';
   var names={samsung:'شاشة Samsung',lg:'شاشة LG',android:'جهاز أندرويد',apple:'آيفون / آيباد',windows:'كمبيوتر ويندوز',mac:'جهاز ماك',browser:'المتصفح'};
-  var recommended={samsung:'0Player',lg:'0Player',android:'NEXT+',apple:'VAR Player',windows:'DZD',mac:'VAR Player'};
+  var recommended={samsung:'0Player',lg:'0Player',android:'Downloader|444089',apple:'VAR Player',windows:'DZD',mac:'VAR Player'};
   var login=['افتح التطبيق واكتب كود الخادم 1177 (تقدر تنسخه من الزر الأصفر)','أدخل اسم المستخدم وكلمة المرور من رسالة اشتراكك','اضغط دخول واستمتع بالمشاهدة'];
   var steps={
     'android|NEXT+':['حمّل التطبيق من Google Play'].concat(login),
@@ -1382,7 +1382,8 @@
     panel.querySelectorAll('.app-row').forEach(function(row){
       var nm=row.querySelector('.app-name'); if(!nm) return;
       var name=nm.textContent.trim();
-      if(recommended[id]===name){ row.classList.add('recommended'); var b=document.createElement('span'); b.className='rec-badge'; b.textContent='⭐ ننصح فيه'; nm.appendChild(b); }
+      var rec=recommended[id]||'', rp=rec.split('|');
+      if(rp[0]===name && (!rp[1] || row.textContent.indexOf(rp[1])>-1)){ row.classList.add('recommended'); var b=document.createElement('span'); b.className='rec-badge'; b.textContent='⭐ ننصح فيه'; nm.appendChild(b); }
       var st=steps[id+'|'+name];
       if(!st && name==='Downloader'){ var m=row.textContent.match(/(\d{5,})/); if(m) st=dlSteps(m[1]); }
       if(!st) return;
