@@ -1,71 +1,1193 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>التطبيقات وطريقة التفعيل - DZD STORE</title>
-<meta name="description" content="دليل تثبيت وتفعيل تطبيقات DZD STORE على الشاشات الذكية، أندرويد، آيفون، وويندوز.">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="assets/img/icon.png">
-<link rel="apple-touch-icon" href="assets/img/icon.png">
-<meta property="og:title" content="التطبيقات وطريقة التفعيل - DZD STORE">
-<meta property="og:description" content="اختر جهازك وشوف التطبيق المناسب وطريقة تشغيله خطوة بخطوة">
-<meta property="og:image" content="https://apps.dzd-tv.com/assets/img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<meta property="og:title" content="DZD FLIX - التطبيقات وطريقة التفعيل">
+<meta property="og:description" content="شرح مفصل لتفعيل تطبيقات البث على جميع الأجهزة - Samsung, LG, Apple, Android, Windows">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dzd-tv.com">
+<meta name="twitter:card" content="summary">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a0a0a; color: #fff; font-family: 'Cairo', sans-serif; min-height: 100vh; }
+  @keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes splashPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(0.97); } }
+
+  .header {
+    background: #0d0d0d; border-bottom: 1px solid #1e1e1e;
+    padding: 14px 20px; display: flex; align-items: center;
+    justify-content: space-between; position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-size: 18px; font-weight: 900; letter-spacing: 2px; color: #fff; }
+  .logo span { color: #FFD700; }
+
+  .hero { text-align: center; padding: 40px 20px 28px; }
+  .hero h1 { font-size: 28px; font-weight: 900; margin-bottom: 8px; }
+  .hero p { color: #888; font-size: 14px; }
+
+  .section { padding: 0 16px 24px; max-width: 700px; margin: 0 auto; }
+
+  .section-divider {
+    max-width: 700px; margin: 4px auto 28px; padding: 0 16px;
+  }
+  .section-divider::before {
+    content: ''; display: block; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08) 20%, rgba(255,255,255,0.08) 80%, transparent);
+  }
+  .section-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+
+  .devices-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
+
+  .device-btn {
+    background: #161616; border: 1.5px solid #252525; border-radius: 16px;
+    padding: 18px 8px 14px; cursor: pointer; transition: all 0.2s ease;
+    display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+    position: relative;
+  }
+  .device-btn:hover { border-color: #C0C0C0; background: #1a1a1a; }
+  .device-btn.active { border-color: #C0C0C0; background: rgba(192,192,192,0.08); box-shadow: 0 0 0 1px rgba(192,192,192,0.3); }
+  .device-btn .dev-icon { width: 46px; height: 46px; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+  .device-btn .dev-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+  .device-btn .dev-name { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.2; }
+  .device-btn .dev-sub { font-size: 10px; color: #666; line-height: 1.3; }
+
+  .apps-panel { display:none; background:#111; border:1px solid #222; border-radius:20px; overflow:hidden; margin-bottom:12px; transform-origin:top center; }
+  .apps-panel.visible { display:block; animation:panelOpen 0.28s cubic-bezier(0.34,1.56,0.64,1); }
+  .apps-panel.closing { display:block; animation:panelClose 0.2s ease forwards; }
+  @keyframes panelOpen { from{opacity:0;transform:scaleY(0.85) translateY(-10px)} to{opacity:1;transform:scaleY(1) translateY(0)} }
+  @keyframes panelClose { from{opacity:1;transform:scaleY(1) translateY(0)} to{opacity:0;transform:scaleY(0.85) translateY(-10px)} }
+
+  .apps-panel-header {
+    padding: 14px 16px; display: flex; align-items: center;
+    border-bottom: 1px solid #1e1e1e; background: #0f0f0f;
+  }
+  .apps-panel-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+  .apps-panel-title .badge {
+    background: rgba(255,215,0,0.12); color: #FFD700;
+    border: 1px solid rgba(255,215,0,0.3); border-radius: 20px;
+    padding: 2px 10px; font-size: 11px; font-weight: 600;
+  }
+
+  .app-row { display: flex; align-items: center; padding: 14px 16px; border-bottom: 1px solid #1a1a1a; gap: 10px; }
+  .app-row:last-of-type { border-bottom: none; }
+  .app-info { display: flex; align-items: center; gap: 12px; flex: 1; }
+  .app-logo { width: 52px; height: 52px; border-radius: 13px; overflow: hidden; flex-shrink: 0; }
+  .app-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .app-text .app-name { font-size: 15px; font-weight: 700; color: #fff; }
+  .app-text .app-store { font-size: 11px; color: #666; margin-top: 2px; }
+
+  .app-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; min-width: 130px; }
+  .app-btn {
+    background: #1e1e1e; border: 1px solid #303030; color: #ccc;
+    border-radius: 9px; padding: 7px 12px; font-size: 11px; cursor: pointer;
+    white-space: nowrap; display: flex; align-items: center; gap: 4px;
+    text-decoration: none; transition: all 0.2s; justify-content: center;
+  }
+  .app-btn:hover { background: #FFD700; color: #000; border-color: #FFD700; }
+  .app-btn.video-btn { background: rgba(248,113,113,0.08); border-color: rgba(248,113,113,0.3); color: #f87171; }
+  .app-btn.video-btn:hover { background: #f87171; color: #000; }
+
+  /* Video modal */
+
+  .tutorial-row {
+    padding: 13px 16px; background: #0d0d0d;
+    display: flex; align-items: center; gap: 10px; cursor: pointer; transition: background 0.2s;
+  }
+  .tutorial-row:hover { background: #141414; }
+  .tutorial-row .tut-text { flex: 1; }
+  .tutorial-row .tut-title { font-size: 13px; font-weight: 700; color: #fff; }
+  .tutorial-row .tut-sub { font-size: 11px; color: #555; margin-top: 2px; }
+  .tutorial-row .arrow { color: #444; font-size: 12px; }
+
+  .badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 20px 16px 30px; max-width: 700px; margin: 0 auto; }
+  .badge-item { background: #111; border: 1px solid #1e1e1e; border-radius: 14px; padding: 14px 10px; text-align: center; }
+  .badge-item .b-icon { font-size: 20px; margin-bottom: 6px; }
+  .badge-item .b-title { font-size: 12px; font-weight: 700; color: #fff; }
+  .badge-item .b-sub { font-size: 10px; color: #555; margin-top: 3px; }
+
+  .video-modal {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.93); z-index: 9999;
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .video-modal.open { display: flex; }
+  .video-modal-inner { width: 100%; max-width: 500px; position: relative; }
+  .video-modal video { width: 100%; border-radius: 14px; background: #000; display: block; max-height: 80vh; }
+  .video-close {
+    position: absolute; top: -44px; left: 0;
+    background: rgba(255,255,255,0.15); border: none; color: #fff;
+    font-size: 20px; cursor: pointer; border-radius: 50%;
+    width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+  }
+</style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand ltr" href="#"><img src="assets/img/logo.png" alt="DZD">DZD STORE</a>
-    <a class="pill store" href="https://dzd-tv.com" target="_blank" rel="noopener">اشترك الآن</a>
+
+<div id="splashScreen" style="position:fixed; inset:0; z-index:9999; background:#0a0a0a; display:flex; align-items:center; justify-content:center; transition:opacity 0.35s ease;">
+  <div style="font-size:32px; font-weight:900; letter-spacing:2px; background:linear-gradient(90deg,#fff,#C0C0C0); -webkit-background-clip:text; -webkit-text-fill-color:transparent; direction:ltr; animation:splashPulse 1s ease infinite;">
+    DZD FLIX
   </div>
-</header>
+</div>
 
-<main class="wrap">
-  <div class="hero">
-    <img class="logo" src="assets/img/logo.png" alt="">
-    <p class="eyebrow ltr">DZD STORE</p>
-    <h1>التطبيقات وطريقة التفعيل</h1>
-    <p class="lead">اختر جهازك، وبنوريك التطبيق المناسب وطريقة تشغيله خطوة بخطوة</p>
+<button id="backToTopBtn" style="display:none; position:fixed; bottom:24px; left:20px; z-index:300; width:46px; height:46px; border-radius:50%; background:#fff; border:none; color:#000; font-size:18px; cursor:pointer; box-shadow:0 4px 16px rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+  ↑
+</button>
+
+<div id="miniNav" style="display:none; position:fixed; top:0; left:0; right:0; z-index:250; background:rgba(13,13,13,0.95); backdrop-filter:blur(10px); border-bottom:1px solid #1e1e1e; padding:8px 12px;">
+  <div style="display:flex; align-items:center; gap:8px; max-width:700px; margin:0 auto; overflow-x:auto;">
+    <button onclick="miniNavSelect('samsung')" class="mini-nav-btn" data-device="samsung" style="flex-shrink:0; width:38px; height:38px; border-radius:10px; background:#fff; border:1.5px solid transparent; overflow:hidden; padding:3px; cursor:pointer;">
+      <img src="https://i.ibb.co/67GtwsVq/IMG-9223.png" style="width:100%;height:100%;object-fit:contain;" loading="lazy">
+    </button>
+    <button onclick="miniNavSelect('android')" class="mini-nav-btn" data-device="android" style="flex-shrink:0; width:38px; height:38px; border-radius:10px; overflow:hidden; border:1.5px solid transparent; padding:0; cursor:pointer;">
+      <img src="https://i.ibb.co/nqD0DNFB/IMG-9244.jpg" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+    </button>
+    <button onclick="miniNavSelect('apple')" class="mini-nav-btn" data-device="apple" style="flex-shrink:0; width:38px; height:38px; border-radius:10px; background:#f5f5f7; border:1.5px solid transparent; overflow:hidden; padding:5px; cursor:pointer;">
+      <img src="https://i.ibb.co/2YSKNxNr/IMG-9219.jpg" style="width:100%;height:100%;object-fit:contain;" loading="lazy">
+    </button>
+    <button onclick="miniNavSelect('windows')" class="mini-nav-btn" data-device="windows" style="flex-shrink:0; width:38px; height:38px; border-radius:10px; overflow:hidden; border:1.5px solid transparent; padding:0; cursor:pointer;">
+      <img src="https://i.ibb.co/V0h7qm2V/IMG-9241.jpg" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+    </button>
+    <button onclick="miniNavSelect('lg')" class="mini-nav-btn" data-device="lg" style="flex-shrink:0; width:38px; height:38px; border-radius:10px; background:#fff; border:1.5px solid transparent; overflow:hidden; padding:3px; cursor:pointer;">
+      <img src="https://i.ibb.co/Z6D8M1bs/IMG-9224.webp" style="width:100%;height:100%;object-fit:contain;" loading="lazy">
+    </button>
   </div>
+</div>
 
-  <div class="picker">
-    <h3>وش جهازك؟</h3>
-    <div class="devs" id="devs"></div>
-    <button class="showall" id="showall" type="button" hidden>عرض كل الأجهزة</button>
+<div class="video-modal" id="videoModal">
+  <div class="video-modal-inner">
+    <button class="video-close" onclick="closeVideoBtn()">✕</button>
+    <video id="modalVideo" controls playsinline></video>
   </div>
+</div>
 
-  <div id="sections"></div>
-
-  <section class="block" id="speed">
-    <div class="head"><span class="tag ltr">SPEED TEST</span><h2>سرعة الإنترنت المطلوبة</h2><p>البنق يفضل يكون أقل من <span class="ltr">20ms</span></p></div>
-    <div class="speeds" id="speeds"></div>
-    <div class="center"><a class="pill" href="https://www.speedtest.net" target="_blank" rel="noopener">افحص سرعتك الحين</a></div>
-  </section>
-
-  <section class="block" id="faq-sec">
-    <div class="head"><span class="tag ltr">FAQ</span><h2>الأسئلة الشائعة</h2><p>حلول سريعة لأكثر المشاكل</p></div>
-    <div id="faq"></div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <h3>تحتاج مساعدة؟</h3>
-    <p>فريق الدعم متاح دائماً</p>
-    <div class="btns">
-      <a class="pill" id="wa" href="#" target="_blank" rel="noopener">واتساب</a>
-      <a class="pill ghost" id="tg" href="#" target="_blank" rel="noopener">تيليجرام</a>
-      <a class="pill ghost store" href="https://dzd-tv.com" target="_blank" rel="noopener">اشترك أو جدد باقتك</a>
+<!-- Image Modal for Windows install guide -->
+<div class="video-modal" id="imgModal" onclick="if(event.target===this)closeImgModal()">
+  <div class="video-modal-inner">
+    <button class="video-close" onclick="closeImgModal()">✕</button>
+    <img src="https://i.ibb.co/7d4kHyPP/IMG-9217.jpg" id="guideImg" style="width:100%;border-radius:14px;" alt="طريقة التثبيت"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='block'" loading="lazy">
+    <div style="display:none;color:#fff;padding:20px;text-align:center;background:#111;border-radius:14px;">
+      <div style="font-size:18px;font-weight:700;margin-bottom:16px;">طريقة تثبيت IPlay Hub</div>
+      <div style="font-size:14px;color:#aaa;line-height:2;text-align:right;">
+        1️⃣ حمّل الملف من زر التحميل<br>
+        2️⃣ بعد التحميل اضغط على الثلاث نقاط (...)<br>
+        3️⃣ اضغط <strong style="color:#FFD700">Keep</strong><br>
+        4️⃣ اضغط <strong style="color:#FFD700">Keep anyway</strong><br>
+        5️⃣ افتح الملف وثبّت التطبيق ✅
+      </div>
     </div>
-    <p class="copy ltr">© 2026 DZD STORE</p>
   </div>
-</footer>
+</div>
 
-<script src="assets/data.js"></script>
-<script src="assets/app.js"></script>
+<div class="header">
+  <div style="position:relative;">
+    <button onclick="toggleMenu()" style="background:none;border:none;color:#C0C0C0;font-size:22px;cursor:pointer;padding:4px 8px;line-height:1;">☰</button>
+    <div id="sideMenu" style="display:none;position:absolute;top:38px;right:0;background:#161616;border:1px solid #2a2a2a;border-radius:14px;padding:8px;min-width:160px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,0.6);">
+      <a href="https://dzd-tv.com" target="_blank" style="display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;text-decoration:none;border-radius:10px;font-size:14px;font-weight:600;transition:background 0.2s;" onmouseover="this.style.background='#222'" onmouseout="this.style.background=''">
+        🌐 <span>الموقع الإلكتروني</span>
+      </a>
+      <a href="https://t.me/DZDSTORE" target="_blank" style="display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;text-decoration:none;border-radius:10px;font-size:14px;font-weight:600;transition:background 0.2s;" onmouseover="this.style.background='#222'" onmouseout="this.style.background=''">
+        <img src="https://i.ibb.co/HprFYN2V/IMG-9236.webp" style="width:20px;height:20px;border-radius:5px;" loading="lazy"> <span>تيلغرام</span>
+      </a>
+      <button onclick="copyPageLink(this)" style="width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;background:none;border:none;text-align:right;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:background 0.2s;" onmouseover="this.style.background='#222'" onmouseout="this.style.background=''">
+        📋 <span>نسخ رابط الصفحة</span>
+      </button>
+    </div>
+  </div>
+  <div style="font-size:20px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#fff,#C0C0C0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;direction:ltr;">DZD FLIX</div>
+</div>
+
+<div class="hero">
+  <h1>التطبيقات وطريقة التفعيل</h1>
+  <p>👌 اختر جهازك لعرض التطبيقات المناسبة له</p>
+  <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; flex-wrap:wrap;">
+    <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(255,236,153,0.15); border:1px solid rgba(255,236,153,0.4); border-radius:20px; padding:5px 12px; font-size:11px; color:#ffe99a; font-weight:700;">
+      👥 +500 عميل زار هذا الأسبوع
+    </div>
+    <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(192,192,192,0.06); border:1px solid rgba(192,192,192,0.15); border-radius:20px; padding:5px 12px; font-size:11px; color:#888; font-weight:600;">
+      🕒 آخر تحديث: <span id="lastUpdatedDate"></span>
+    </div>
+  </div>
+</div>
+
+<div id="autoDetectBanner" style="display:none; max-width:700px; margin:0 auto; padding:0 16px 16px;">
+  <a id="autoDetectLink" href="#" style="display:flex; align-items:center; gap:10px; background:linear-gradient(135deg,rgba(255,236,153,0.1),rgba(255,236,153,0.03)); border:1.5px solid rgba(255,236,153,0.4); border-radius:14px; padding:13px 16px; text-decoration:none;">
+    <span id="autoDetectIcon" style="font-size:20px;">📱</span>
+    <span id="autoDetectText" style="font-size:13px; font-weight:700; color:#ffe99a; flex:1;"></span>
+    <span style="color:#ffe99a; font-size:14px;">←</span>
+  </a>
+</div>
+
+<div class="section">
+
+  <!-- ===== Device Finder Helper ===== -->
+  <div onclick="toggleDeviceFinder()" style="display:flex;align-items:center;gap:10px;background:transparent;border:1.5px solid rgba(150,150,150,0.35);border-radius:14px;padding:13px 16px;margin-bottom:12px;cursor:pointer;transition:all 0.2s;">
+    <span style="display:flex;align-items:center;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+        <circle cx="12" cy="17" r="0.5" fill="#888"/>
+      </svg>
+    </span>
+    <div style="flex:1;">
+      <div style="font-size:13.5px;font-weight:900;color:#C0C0C0;">ما أعرف نوع شاشتي / جهازي <span style="color:#ef4444;">اضغط هنا</span></div>
+    </div>
+    <span id="deviceFinderArrow" style="color:#888;font-size:14px;transition:transform 0.25s;">‹</span>
+  </div>
+
+  <div id="deviceFinderContent" style="max-height:0;overflow:hidden;transition:max-height 0.35s ease;margin-bottom:12px;">
+    <div style="background:#111;border:1px solid #222;border-radius:16px;padding:18px 16px;">
+
+      <!-- Step 1: Device type -->
+      <div id="wizardStep1">
+        <div style="font-size:13px;font-weight:700;color:#fff;text-align:center;margin-bottom:14px;">وش نوع جهازك؟</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button onclick="wizardStep2('tv')" style="width:100%;display:flex;align-items:center;gap:12px;background:#1a1a1a;border:1.5px solid #2a2a2a;border-radius:12px;padding:13px 16px;cursor:pointer;text-align:right;font-family:inherit;transition:all 0.15s;" onmouseover="this.style.borderColor='#555'" onmouseout="this.style.borderColor='#2a2a2a'">
+            <span style="font-size:22px;">📺</span>
+            <span style="font-size:13px;font-weight:700;color:#fff;">تلفزيون</span>
+          </button>
+          <button onclick="wizardDirect('android')" style="width:100%;display:flex;align-items:center;gap:12px;background:#1a1a1a;border:1.5px solid #2a2a2a;border-radius:12px;padding:13px 16px;cursor:pointer;text-align:right;font-family:inherit;transition:all 0.15s;" onmouseover="this.style.borderColor='#555'" onmouseout="this.style.borderColor='#2a2a2a'">
+            <img src="https://i.ibb.co/nqD0DNFB/IMG-9244.jpg" style="width:36px;height:36px;border-radius:10px;object-fit:cover;flex-shrink:0;">
+            <span style="font-size:13px;font-weight:700;color:#fff;">جوال / تابلت أندرويد</span>
+          </button>
+          <button onclick="wizardDirect('apple')" style="width:100%;display:flex;align-items:center;gap:12px;background:#1a1a1a;border:1.5px solid #2a2a2a;border-radius:12px;padding:13px 16px;cursor:pointer;text-align:right;font-family:inherit;transition:all 0.15s;" onmouseover="this.style.borderColor='#555'" onmouseout="this.style.borderColor='#2a2a2a'">
+            <img src="https://i.ibb.co/2YSKNxNr/IMG-9219.jpg" style="width:36px;height:36px;border-radius:10px;object-fit:contain;background:#f5f5f7;padding:4px;flex-shrink:0;">
+            <span style="font-size:13px;font-weight:700;color:#fff;">آيفون / آيباد</span>
+          </button>
+          <button onclick="wizardDirect('windows')" style="width:100%;display:flex;align-items:center;gap:12px;background:#1a1a1a;border:1.5px solid #2a2a2a;border-radius:12px;padding:13px 16px;cursor:pointer;text-align:right;font-family:inherit;transition:all 0.15s;" onmouseover="this.style.borderColor='#555'" onmouseout="this.style.borderColor='#2a2a2a'">
+            <span style="font-size:22px;">💻</span>
+            <span style="font-size:13px;font-weight:700;color:#fff;">كمبيوتر / لابتوب</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: TV brand -->
+      <div id="wizardStep2" style="display:none;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+          <button onclick="wizardBack()" style="background:rgba(255,255,255,0.06);border:none;color:#888;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;">← رجوع</button>
+          <span style="font-size:13px;font-weight:700;color:#fff;">وش ماركة شاشتك؟</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button onclick="wizardDirect('samsung')" style="width:100%;display:flex;align-items:center;gap:12px;background:#1a1a1a;border:1.5px solid #2a2a2a;border-radius:12px;padding:13px 16px;cursor:pointer;text-align:right;font-family:inherit;transition:all 0.15s;">
+            <span style="font-size:11px;font-weight:700;background:rgba(91,140,255,0.15);color:#5b8cff;border-radius:8px;padding:3px 8px;">Samsung</span>
+            <span style="font-size:12px;color:#999;">نظام Tizen</span>
+          </button>
+          <button onclick="wizardDirect('lg')" style="width:100%;display:flex;align-items:center;gap:12px;background:#1a1a1a;border:1.5px solid #2a2a2a;border-radius:12px;padding:13px 16px;cursor:pointer;text-align:right;font-family:inherit;transition:all 0.15s;">
+            <span style="font-size:11px;font-weight:700;background:rgba(255,99,132,0.15);color:#ff6384;border-radius:8px;padding:3px 8px;">LG / Hisense</span>
+            <span style="font-size:12px;color:#999;">نظام webOS / VIDAA</span>
+          </button>
+          <button onclick="wizardDirect('android')" style="width:100%;display:flex;align-items:center;gap:12px;background:#1a1a1a;border:1.5px solid #2a2a2a;border-radius:12px;padding:13px 16px;cursor:pointer;text-align:right;font-family:inherit;transition:all 0.15s;">
+            <span style="font-size:11px;font-weight:700;background:rgba(250,204,21,0.15);color:#facc15;border-radius:8px;padding:3px 8px;">Sony / TCL</span>
+            <span style="font-size:12px;color:#999;">نظام Android TV</span>
+          </button>
+          <button onclick="wizardDirect('android')" style="width:100%;display:flex;align-items:center;gap:12px;background:#1a1a1a;border:1.5px solid #2a2a2a;border-radius:12px;padding:13px 16px;cursor:pointer;text-align:right;font-family:inherit;transition:all 0.15s;">
+            <span style="font-size:11px;font-weight:700;background:rgba(250,204,21,0.15);color:#facc15;border-radius:8px;padding:3px 8px;">Android Box / TV Box</span>
+            <span style="font-size:12px;color:#999;">نظام Android</span>
+          </button>
+          <button onclick="wizardStep3()" style="width:100%;display:flex;align-items:center;gap:12px;background:#1a1a1a;border:1.5px solid #2a2a2a;border-radius:12px;padding:13px 16px;cursor:pointer;text-align:right;font-family:inherit;transition:all 0.15s;">
+            <span style="font-size:11px;font-weight:700;background:rgba(192,192,192,0.12);color:#c0c0c0;border-radius:8px;padding:3px 8px;">ماركة ثانية / مو متأكد</span>
+            <span style="font-size:12px;color:#ef4444;font-weight:700;">اضغط هنا</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Unknown brand help -->
+      <div id="wizardStep3" style="display:none;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+          <button onclick="wizardBack2()" style="background:rgba(255,255,255,0.06);border:none;color:#888;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;">← رجوع</button>
+          <span style="font-size:13px;font-weight:700;color:#fff;">كيف تعرف نظامك</span>
+        </div>
+        <div style="background:rgba(192,192,192,0.06);border:1px solid rgba(192,192,192,0.15);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+          <div style="font-size:12px;color:#fff;font-weight:700;margin-bottom:6px;">📺 روح إعدادات الشاشة ← حول التلفزيون</div>
+          <div style="font-size:11px;color:#888;line-height:1.8;">شوف اسم النظام وطابقه:</div>
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:5px;">
+            <div style="font-size:11px;color:#ddd;">Tizen → <span style="color:#5b8cff;">قسم Samsung</span></div>
+            <div style="font-size:11px;color:#ddd;">webOS / VIDAA → <span style="color:#ff6384;">قسم LG</span></div>
+            <div style="font-size:11px;color:#ddd;">Android / Google TV → <span style="color:#facc15;">قسم Android</span></div>
+          </div>
+        </div>
+        <button onclick="wizardDirect('android')" style="width:100%;background:rgba(250,204,21,0.08);border:1px solid rgba(250,204,21,0.25);color:#facc15;border-radius:10px;padding:11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;">
+          🤷 ما عرفت — جرب قسم Android
+        </button>
+      </div>
+
+      <!-- Result -->
+      <div id="wizardResult" style="display:none;text-align:center;">
+        <img id="wizardResultImg" src="" style="width:72px;height:72px;border-radius:18px;margin:0 auto 12px;display:block;object-fit:cover;">
+        <div id="wizardResultText" style="font-size:14px;font-weight:700;color:#fff;margin-bottom:16px;"></div>
+        <button id="wizardGoBtn" onclick="" style="width:100%;background:#fff;color:#000;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:900;cursor:pointer;font-family:inherit;">
+          اذهب للقسم
+        </button>
+        <button onclick="wizardReset()" style="margin-top:8px;width:100%;background:transparent;border:none;color:#666;font-size:11px;cursor:pointer;font-family:inherit;">ارجع للبداية</button>
+      </div>
+
+    </div>
+  </div>
+  <div class="section-title"><span>📱</span> <span style="color:#C0C0C0;">اختر القسم</span></div>
+
+  <div class="devices-grid">
+    <div class="device-btn" onclick="selectDevice('samsung', event)">
+      <div class="dev-icon" style="background:#fff;overflow:hidden;">
+        <img src="https://i.ibb.co/67GtwsVq/IMG-9223.png" style="width:46px;height:46px;object-fit:cover;border-radius:12px;" alt="Samsung" loading="lazy">
+      </div>
+      <div class="dev-name">Samsung TV</div>
+      <div class="dev-sub" style="min-height:28px;">تلفزيونات سامسونج</div>
+    </div>
+
+    <div class="device-btn" onclick="selectDevice('android', event)">
+      <div class="dev-icon" style="overflow:hidden;width:52px;height:52px;border-radius:13px;">
+        <img src="https://i.ibb.co/nqD0DNFB/IMG-9244.jpg" style="width:52px;height:52px;object-fit:cover;border-radius:13px;" alt="Android" loading="lazy">
+      </div>
+      <div class="dev-name">Android</div>
+      <div class="dev-sub" style="min-height:28px;">أجهزة الاندرويد</div>
+    </div>
+
+    <div class="device-btn" onclick="selectDevice('apple', event)">
+      <div class="dev-icon" style="background:#f5f5f7;overflow:hidden;">
+        <img src="https://i.ibb.co/2YSKNxNr/IMG-9219.jpg" style="width:46px;height:46px;object-fit:contain;border-radius:12px;background:#f5f5f7;padding:4px;" alt="Apple" loading="lazy">
+      </div>
+      <div class="dev-name">Apple</div>
+      <div class="dev-sub">iPhone & iPad</div>
+    </div>
+
+    <div class="device-btn" onclick="selectDevice('windows', event)">
+      <div class="dev-icon" style="overflow:hidden;">
+        <img src="https://i.ibb.co/V0h7qm2V/IMG-9241.jpg" style="width:46px;height:46px;object-fit:cover;border-radius:12px;" alt="Windows" loading="lazy">
+      </div>
+      <div class="dev-name">Windows</div>
+      <div class="dev-sub">أجهزة الكمبيوتر</div>
+    </div>
+
+    <div class="device-btn" onclick="selectDevice('mac', event)">
+      <div class="dev-icon" style="background:#f5f5f7;overflow:hidden;">
+        <img src="https://i.ibb.co/2YSKNxNr/IMG-9219.jpg" style="width:46px;height:46px;object-fit:contain;border-radius:12px;background:#f5f5f7;padding:4px;" alt="Mac" loading="lazy">
+      </div>
+      <div class="dev-name">Mac</div>
+      <div class="dev-sub">لابتوبات ماك</div>
+    </div>
+
+    <div class="device-btn" onclick="selectDevice('lg', event)">
+      <div class="dev-icon" style="background:#fff;overflow:hidden;">
+        <img src="https://i.ibb.co/Z6D8M1bs/IMG-9224.webp" style="width:36px;height:36px;object-fit:contain;border-radius:8px;" alt="LG" loading="lazy">
+      </div>
+      <div class="dev-name">LG TV</div>
+      <div class="dev-sub" style="min-height:28px;">تلفزيونات ال جي</div>
+    </div>
+  </div>
+
+  <!-- ===== Samsung ===== -->
+  <div class="apps-panel" id="panel-samsung">
+    <div class="apps-panel-header">
+      <div class="apps-panel-title">
+        <img src="https://i.ibb.co/67GtwsVq/IMG-9223.png" style="width:24px;height:24px;object-fit:contain;border-radius:6px;background:#fff;padding:2px;" loading="lazy"> تطبيقات Samsung TV <span style="background:rgba(91,140,255,0.15);color:#5b8cff;border:1px solid rgba(91,140,255,0.3);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:600;">Samsung</span>
+      </div>
+    </div>
+
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="https://i.ibb.co/spgb3xwt/IMG-8995.webp" alt="0Player" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:radial-gradient(circle at 40% 30%,#6b3a00,#1a0d00);display:flex;align-items:center;justify-content:center;font-size:22px;\'>▶</div>'">
+        </div>
+        <div class="app-text">
+          <div class="app-name">0Player</div>
+          <div class="app-store">متاح على Samsung Smart Hub</div>
+          <div style="margin-top:4px;font-size:10px;color:#4ade80;background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.3);border-radius:6px;padding:2px 7px;display:inline-block;">✓ تطبيق مجاني</div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <a href="https://0player.com" target="_blank" class="app-btn">⬇ رابط التفعيل</a>
+        <a href="#" class="app-btn video-btn" onclick="playVideo('https://res.cloudinary.com/l82er8t6/video/upload/v1784717837/%D8%B2%D9%8A%D8%B1%D9%88._%D9%85%D8%B6%D8%BA%D9%88%D8%B7_dl0zf6.mp4');return false;">▶ شاهد طريقة التفعيل</a>
+      </div>
+    </div>
+
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="https://i.ibb.co/kgkdVtW1/IMG-9225.webp" alt="ibo" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,#1a237e,#283593);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;\'>ibo</div>'">
+        </div>
+        <div class="app-text">
+          <div class="app-name">ibo Player</div>
+          <div class="app-store">متاح على Samsung Smart Hub</div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <div style="width:100%;box-sizing:border-box;font-size:11px;color:#ff6b6b;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);border-radius:9px;padding:7px 12px;text-align:center;margin-bottom:5px;white-space:nowrap;">⚠ يتوجب الاشتراك</div>
+        <a href="https://dzd-tv.com/https:--dzd-tv.com-brxynrx/p1135259381" target="_blank" class="app-btn" style="background:rgba(255,215,0,0.1);border-color:rgba(255,215,0,0.3);color:#FFD700;">اشترك الآن</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== Android ===== -->
+  <div class="apps-panel" id="panel-android">
+    <div class="apps-panel-header">
+      <div class="apps-panel-title">
+        <img src="https://i.ibb.co/nqD0DNFB/IMG-9244.jpg" style="width:24px;height:24px;object-fit:cover;border-radius:6px;" loading="lazy"> تطبيقات Android <span style="background:rgba(250,204,21,0.15);color:#facc15;border:1px solid rgba(250,204,21,0.3);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:600;">Android</span>
+      </div>
+    </div>
+
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="https://i.ibb.co/1gcy5xb/IMG-9220.jpg" alt="NEXT+" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:#8bc34a;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#000;\'>NX</div>'">
+        </div>
+        <div class="app-text">
+          <div class="app-name">NEXT+</div>
+          <div class="app-store">متاح على Google Play</div>
+          <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الخادم: 1177</span>
+            <button onclick="navigator.clipboard.writeText('1177');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
+          </div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <a href="https://play.google.com/store/apps/details?id=com.code.next" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
+        <a href="#" class="app-btn video-btn" onclick="playVideo('https://res.cloudinary.com/l82er8t6/video/upload/v1784719705/IMG_9230_kptk7l.mov');return false;">▶ شاهد طريقة التفعيل</a>
+      </div>
+    </div>
+
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="https://i.ibb.co/4GNfShY/IMG-9031.webp" alt="Downloader" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:#e8611a;display:flex;align-items:center;justify-content:center;font-size:24px;\'>⬇</div>'">
+        </div>
+        <div class="app-text">
+          <div class="app-name">Downloader</div>
+          <div class="app-store">متاح على Google Play</div>
+          <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">📥 كود التحميل: 8235119</span>
+            <button onclick="navigator.clipboard.writeText('8235119');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
+          </div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <a href="https://play.google.com/store/apps/details/Downloader_by_AFTVnews?id=com.esaba.downloader&hl=ar" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
+        <a href="#" class="app-btn video-btn" onclick="playVideo('https://res.cloudinary.com/l82er8t6/video/upload/v1783620813/%D9%85%D8%B6%D8%BA%D9%88%D8%B7_h7izp9.mp4');return false;">▶ شاهد طريقة التفعيل</a>
+      </div>
+    </div>
+
+    <!-- CASTORA -->
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="https://i.ibb.co/BVHnxcbz/IMG-9221.jpg" alt="CASTORA" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,#7c3aed,#4c1d95);display:flex;align-items:center;justify-content:center;font-size:20px;\'>🎬</div>'">
+        </div>
+        <div class="app-text">
+          <div class="app-name">CASTORA</div>
+          <div class="app-store">متاح على Google Play</div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <a href="https://play.google.com/store/apps/details?id=com.codemaster.castora" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
+        <a href="#" class="app-btn video-btn" onclick="playVideo('https://res.cloudinary.com/l82er8t6/video/upload/v1784718963/IMG_9233_k84i9r_mt4nci.mov');return false;">▶ شاهد طريقة التفعيل</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== Apple ===== -->
+  <div class="apps-panel" id="panel-apple">
+    <div class="apps-panel-header">
+      <div class="apps-panel-title">
+        <img src="https://i.ibb.co/2YSKNxNr/IMG-9219.jpg" style="width:24px;height:24px;object-fit:cover;border-radius:6px;background:#f5f5f7;" loading="lazy"> تطبيقات Apple <span style="background:rgba(192,192,192,0.15);color:#c0c0c0;border:1px solid rgba(192,192,192,0.3);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:600;">Apple</span>
+      </div>
+    </div>
+
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="https://i.ibb.co/gZXDrRTV/image.jpg" alt="20platform" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;\'>20P</div>'">
+        </div>
+        <div class="app-text">
+          <div class="app-name">20platform</div>
+          <div class="app-store">متاح على App Store</div>
+          <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الخادم: 1177</span>
+            <button onclick="navigator.clipboard.writeText('1177');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
+          </div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <a href="https://apps.apple.com/sa/app/20-platform/id6502774600?l=ar" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
+        <a href="#" class="app-btn video-btn" onclick="playVideo('https://res.cloudinary.com/l82er8t6/video/upload/v1784718884/IMG_9853_xqyhr3.mov');return false;">▶ شاهد طريقة التفعيل</a>
+      </div>
+    </div>
+
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="https://i.ibb.co/ycPWNGvd/image.jpg" alt="Bplay" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;\'>BP</div>'">
+        </div>
+        <div class="app-text">
+          <div class="app-name">Bplay</div>
+          <div class="app-store">متاح على App Store</div>
+          <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الخادم: 1177</span>
+            <button onclick="navigator.clipboard.writeText('1177');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
+          </div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <a href="https://apps.apple.com/sa/app/bplay-one/id6789957152?l=ar" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
+        <a href="#" class="app-btn video-btn" onclick="playVideo('https://res.cloudinary.com/l82er8t6/video/upload/v1784718884/IMG_9853_xqyhr3.mov');return false;">▶ شاهد طريقة التفعيل</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== Windows ===== -->
+  <div class="apps-panel" id="panel-windows">
+    <div class="apps-panel-header">
+      <div class="apps-panel-title">
+        <img src="https://i.ibb.co/V0h7qm2V/IMG-9241.jpg" style="width:24px;height:24px;object-fit:cover;border-radius:6px;" loading="lazy"> تطبيقات Windows <span style="background:rgba(74,222,128,0.15);color:#4ade80;border:1px solid rgba(74,222,128,0.3);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:600;">Windows</span>
+      </div>
+    </div>
+
+    <!-- NEXT+ -->
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="https://i.ibb.co/1gcy5xb/IMG-9220.jpg" alt="NEXT+" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:#8bc34a;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#000;\'>NX</div>'">
+        </div>
+        <div class="app-text">
+          <div class="app-name">NEXT+</div>
+          <div class="app-store">للويندوز — تحميل مباشر</div>
+          <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الخادم: 1177</span>
+            <button onclick="navigator.clipboard.writeText('1177');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
+          </div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <a href="https://apk.splayer.in/next.exe" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
+      </div>
+    </div>
+
+    <!-- IPlay Hub -->
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="https://i.ibb.co/KpZqkGF3/IMG-9234.webp" style="width:52px;height:52px;object-fit:cover;border-radius:13px;" alt="IPlay Hub" loading="lazy">
+        </div>
+        <div class="app-text">
+          <div class="app-name">IPlay Hub</div>
+          <div class="app-store">للويندوز — تحميل مباشر</div>
+          <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ DNS: 1177</span>
+            <button onclick="navigator.clipboard.writeText('1177');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
+          </div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <a href="https://apk.splayer.in/iPlay.exe" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
+        <a href="#" class="app-btn video-btn" onclick="showImage();return false;">📋 طريقة التثبيت</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== Mac ===== -->
+  <div class="apps-panel" id="panel-mac">
+    <div class="apps-panel-header">
+      <div class="apps-panel-title">
+        <img src="https://i.ibb.co/2YSKNxNr/IMG-9219.jpg" style="width:24px;height:24px;object-fit:cover;border-radius:6px;background:#f5f5f7;" loading="lazy"> تطبيقات Mac <span style="background:rgba(192,192,192,0.15);color:#c0c0c0;border:1px solid rgba(192,192,192,0.3);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:600;">Mac</span>
+      </div>
+    </div>
+
+    <!-- NEXT+ القديم -->
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="https://i.ibb.co/1gcy5xb/IMG-9220.jpg" alt="NEXT+" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:#8bc34a;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#000;\'>NX</div>'">
+        </div>
+        <div class="app-text">
+          <div class="app-name">NEXT+</div>
+          <div class="app-store">الإصدارات القديمة</div>
+          <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الخادم: 1177</span>
+            <button onclick="navigator.clipboard.writeText('1177');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
+          </div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <a href="https://apk.splayer.in/next.dmg" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
+      </div>
+    </div>
+
+    <!-- 20platform -->
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="https://i.ibb.co/gZXDrRTV/image.jpg" alt="20platform" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;\'>20P</div>'">
+        </div>
+        <div class="app-text">
+          <div class="app-name">20platform</div>
+          <div class="app-store">متاح على App Store</div>
+          <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الخادم: 1177</span>
+            <button onclick="navigator.clipboard.writeText('1177');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
+          </div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <a href="https://apps.apple.com/sa/app/20-platform/id6502774600?l=ar" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
+        <a href="#" class="app-btn video-btn" onclick="playVideo('https://res.cloudinary.com/l82er8t6/video/upload/v1784718884/IMG_9853_xqyhr3.mov');return false;">▶ شاهد طريقة التفعيل</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== LG TV ===== -->
+  <div class="apps-panel" id="panel-lg">
+    <div class="apps-panel-header">
+      <div class="apps-panel-title">
+        <img src="https://i.ibb.co/Z6D8M1bs/IMG-9224.webp" style="width:24px;height:24px;object-fit:cover;border-radius:6px;background:#fff;" loading="lazy"> تطبيقات LG TV <span style="background:rgba(255,99,132,0.15);color:#ff6384;border:1px solid rgba(255,99,132,0.3);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:600;">LG</span>
+      </div>
+    </div>
+
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="https://i.ibb.co/spgb3xwt/IMG-8995.webp" alt="0Player" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:radial-gradient(circle at 40% 30%,#6b3a00,#1a0d00);display:flex;align-items:center;justify-content:center;font-size:22px;\'>▶</div>'">
+        </div>
+        <div class="app-text">
+          <div class="app-name">0Player</div>
+          <div class="app-store">متاح على LG Content Store</div>
+          <div style="margin-top:4px;font-size:10px;color:#4ade80;background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.3);border-radius:6px;padding:2px 7px;display:inline-block;">✓ تطبيق مجاني</div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <a href="https://0player.com" target="_blank" class="app-btn">⬇ رابط التفعيل</a>
+        <a href="#" class="app-btn video-btn" onclick="playVideo('https://res.cloudinary.com/l82er8t6/video/upload/v1784717837/%D8%B2%D9%8A%D8%B1%D9%88._%D9%85%D8%B6%D8%BA%D9%88%D8%B7_dl0zf6.mp4');return false;">▶ شاهد طريقة التفعيل</a>
+      </div>
+    </div>
+
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="https://i.ibb.co/kgkdVtW1/IMG-9225.webp" alt="ibo" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,#1a237e,#283593);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;\'>ibo</div>'">
+        </div>
+        <div class="app-text">
+          <div class="app-name">ibo Player</div>
+          <div class="app-store">متاح على LG Content Store</div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <div style="width:100%;box-sizing:border-box;font-size:11px;color:#ff6b6b;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);border-radius:9px;padding:7px 12px;text-align:center;margin-bottom:5px;white-space:nowrap;">⚠ يتوجب الاشتراك</div>
+        <a href="https://dzd-tv.com/https:--dzd-tv.com-brxynrx/p1135259381" target="_blank" class="app-btn" style="background:rgba(255,215,0,0.1);border-color:rgba(255,215,0,0.3);color:#FFD700;">اشترك الآن</a>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ===== Helper Tools (Speed Test + Device Finder) ===== -->
+<div style="padding:0 16px 16px;max-width:700px;margin:0 auto;">
+
+  <!-- ===== Speed Test Banner ===== -->
+  <div id="speedTestWrap">
+  <div onclick="toggleSpeedBanner()" style="display:flex;align-items:center;gap:10px;background:#161616;border:1.5px solid #252525;border-radius:14px;padding:12px 16px;margin-bottom:12px;cursor:pointer;transition:all 0.2s;">
+    <span style="display:flex;align-items:center;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C0C0C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2a10 10 0 0 0-7.35 16.76"/>
+        <path d="M12 2a10 10 0 0 1 7.35 16.76"/>
+        <path d="M12 12l5-5"/>
+        <circle cx="12" cy="12" r="1.5" fill="#C0C0C0"/>
+      </svg>
+    </span>
+    <div style="flex:1;">
+      <div style="font-size:13px;font-weight:700;color:#fff;">اختبر سرعة إنترنتك قبل المشاهدة</div>
+    </div>
+    <span id="speedBannerArrow" style="color:#666;font-size:14px;transition:transform 0.25s;">‹</span>
+  </div>
+
+  <div id="speedBannerContent" style="max-height:0;overflow:hidden;transition:max-height 0.3s ease;margin-bottom:12px;">
+    <div style="background:#111;border:1px solid #222;border-radius:16px;padding:18px 16px;">
+
+      <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:12px;text-align:center;">ماذا تحتاج للمشاهدة بدون تقطيع؟</div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;background:#1a1a1a;border-radius:10px;padding:11px 12px;margin-bottom:6px;">
+        <span style="font-size:10px;font-weight:700;border-radius:14px;padding:3px 10px;background:rgba(248,113,113,0.15);color:#f87171;">SD</span>
+        <span style="font-size:12px;color:#ddd;">30 – 40 Mbps</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;background:#1a1a1a;border-radius:10px;padding:11px 12px;margin-bottom:6px;">
+        <span style="font-size:10px;font-weight:700;border-radius:14px;padding:3px 10px;background:rgba(250,204,21,0.15);color:#facc15;">HD / FHD</span>
+        <span style="font-size:12px;color:#ddd;">40 – 50 Mbps</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;background:#1a1a1a;border-radius:10px;padding:11px 12px;margin-bottom:6px;">
+        <span style="font-size:10px;font-weight:700;border-radius:14px;padding:3px 10px;background:rgba(74,222,128,0.15);color:#4ade80;">جودات عالية</span>
+        <span style="font-size:12px;color:#ddd;">50 Mbps وأكثر</span>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;background:#1a1a1a;border-radius:10px;padding:11px 12px;margin-top:14px;margin-bottom:16px;">
+        <span style="font-size:10px;font-weight:700;border-radius:14px;padding:3px 10px;background:rgba(250,204,21,0.15);color:#facc15;">أقل من 20ms</span>
+        <span style="font-size:12px;color:#ddd;">Ping</span>
+      </div>
+
+      <div style="display:flex;align-items:flex-start;gap:8px;background:rgba(250,204,21,0.08);border:1px solid rgba(250,204,21,0.2);border-radius:10px;padding:10px 12px;margin-bottom:14px;">
+        <span style="color:#facc15;font-size:14px;flex-shrink:0;">⚠️</span>
+        <span style="font-size:11px;color:#facc15;line-height:1.6;">قِس السرعة من نفس الجهاز اللي بتشاهد عليه للحصول على نتيجة دقيقة</span>
+      </div>
+
+      <a href="https://www.speedtest.net" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#e5e5e5;color:#000;text-align:center;padding:13px;border-radius:12px;font-weight:900;font-size:14px;text-decoration:none;margin-bottom:6px;">
+        ابدأ اختبار السرعة
+      </a>
+      <div style="font-size:10px;color:#444;text-align:center;">يفتح في نافذة جديدة — speedtest.net</div>
+
+    </div>
+  </div>
+  </div>
+
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ===== FAQ Section ===== -->
+<div style="padding:0 16px 16px;max-width:700px;margin:0 auto;">
+  <div class="section-title"><span>❓</span> <span style="color:#C0C0C0;">أسئلة شائعة</span></div>
+
+  <div style="display:flex;flex-direction:column;gap:8px;">
+
+    <div class="faq-item" onclick="toggleFaq(this)" style="background:#161616;border:1.5px solid #252525;border-radius:14px;padding:13px 16px;cursor:pointer;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:13px;font-weight:700;color:#fff;">التطبيق ما يفتح معاي، وش أسوي؟</span>
+        <span class="faq-arrow" style="color:#666;font-size:14px;transition:transform 0.25s;">‹</span>
+      </div>
+      <div class="faq-content" style="max-height:0;overflow:hidden;transition:max-height 0.3s ease;">
+        <div style="font-size:12px;color:#999;line-height:1.9;padding-top:10px;">
+          جرب الخطوات بالترتيب:<br>
+          ١. تأكد إنك مو فاتح الاشتراك على أكثر من جهاز بنفس الوقت<br>
+          ٢. تأكد من سرعة إنترنتك بالقياسات المطلوبة (استخدم قسم اختبار السرعة)<br>
+          ٣. افصل المودم أو فعّل وضع الطيران بالجوال لثوانٍ ثم أعد الاتصال<br>
+          ٤. أعد تحميل المحتوى من داخل التطبيق<br>
+          ٥. إذا ما زالت المشكلة، افصل الكهرباء عن الشاشة لثوانٍ وأعد تشغيلها
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)" style="background:#161616;border:1.5px solid #252525;border-radius:14px;padding:13px 16px;cursor:pointer;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:13px;font-weight:700;color:#fff;">التطبيق يقطع، وش الحل؟</span>
+        <span class="faq-arrow" style="color:#666;font-size:14px;transition:transform 0.25s;">‹</span>
+      </div>
+      <div class="faq-content" style="max-height:0;overflow:hidden;transition:max-height 0.3s ease;">
+        <div style="font-size:12px;color:#999;line-height:1.8;padding-top:10px;">
+          استخدم قسم "اختبار السرعة" بالأعلى للتأكد إن سرعتك تكفي. للجودة العالية تحتاج 50 Mbps وأكثر.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)" style="background:#161616;border:1.5px solid #252525;border-radius:14px;padding:13px 16px;cursor:pointer;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:13px;font-weight:700;color:#fff;">نسيت رقم الخادم وين ألقاه؟</span>
+        <span class="faq-arrow" style="color:#666;font-size:14px;transition:transform 0.25s;">‹</span>
+      </div>
+      <div class="faq-content" style="max-height:0;overflow:hidden;transition:max-height 0.3s ease;">
+        <div style="font-size:12px;color:#999;line-height:1.8;padding-top:10px;">
+          رقم الخادم مكتوب بصندوق أصفر تحت اسم كل تطبيق يحتاجه، مع زر نسخ بضغطة واحدة.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)" style="background:#161616;border:1.5px solid #252525;border-radius:14px;padding:13px 16px;cursor:pointer;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:13px;font-weight:700;color:#fff;">وش الفرق بين الأنظمة؟</span>
+        <span class="faq-arrow" style="color:#666;font-size:14px;transition:transform 0.25s;">‹</span>
+      </div>
+      <div class="faq-content" style="max-height:0;overflow:hidden;transition:max-height 0.3s ease;">
+        <div style="font-size:12px;color:#999;line-height:1.8;padding-top:10px;">
+          كل جهاز له تطبيق مخصص يشتغل عليه. لو مو متأكد من نوع جهازك، استخدم قسم "ما أعرف نوع جهازي؟" بالأعلى.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)" style="background:#161616;border:1.5px solid #252525;border-radius:14px;padding:13px 16px;cursor:pointer;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:13px;font-weight:700;color:#fff;">ليش بعض التطبيقات يطلب اشتراك؟</span>
+        <span class="faq-arrow" style="color:#666;font-size:14px;transition:transform 0.25s;">‹</span>
+      </div>
+      <div class="faq-content" style="max-height:0;overflow:hidden;transition:max-height 0.3s ease;">
+        <div style="font-size:12px;color:#999;line-height:1.8;padding-top:10px;">
+          بعض التطبيقات مثل ibo Player تحتاج اشتراك منفصل لتفعيلها على جهازك، بينما تطبيقات ثانية متاحة مجاناً مباشرة.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ===== Share Section ===== -->
+<div style="padding:0 16px 16px;max-width:700px;margin:0 auto;">
+  <a href="https://wa.me/?text=شاهد%20متجر%20DZD%20لاشتراكات%20البث%20وIPTV%0Ahttps://dzd-tv.com" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#161616;border:1.5px solid #252525;border-radius:14px;padding:13px;text-decoration:none;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.51 2 12.04 2zm5.81 14.12c-.25.69-1.23 1.27-2 1.43-.55.11-1.27.2-3.7-.79-2.97-1.22-4.88-4.21-5.03-4.41-.15-.2-1.21-1.61-1.21-3.07s.74-2.18 1.01-2.48c.25-.27.55-.34.74-.34h.53c.17 0 .4-.02.61.47.25.6.83 2.07.91 2.22.08.15.13.32.02.52-.1.2-.16.32-.31.49-.16.18-.33.4-.47.53-.16.15-.32.31-.14.61.18.31.81 1.34 1.74 2.17 1.2 1.07 2.21 1.4 2.52 1.56.31.15.49.13.67-.08.18-.21.79-.92 1-1.24.21-.31.42-.26.71-.16.29.11 1.83.86 2.14 1.02.31.15.52.23.6.36.08.13.08.75-.17 1.44z"/></svg>
+    <span style="font-size:13px;font-weight:700;color:#fff;">شارك الموقع مع صديق</span>
+  </a>
+</div>
+
+<div style="padding:20px 16px 16px;max-width:700px;margin:0 auto;">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+    <div style="background:linear-gradient(135deg,#111,#1a1a1a);border:1px solid #222;border-radius:16px;padding:16px 10px;text-align:center;">
+      <div style="width:36px;height:36px;background:rgba(192,192,192,0.1);border-radius:10px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C0C0C0" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:4px;">تطبيقات رسمية</div>
+      <div style="font-size:10px;color:#555;">روابط مباشرة من المتاجر</div>
+    </div>
+    <div style="background:linear-gradient(135deg,#111,#1a1a1a);border:1px solid #222;border-radius:16px;padding:16px 10px;text-align:center;">
+      <div style="width:36px;height:36px;background:rgba(192,192,192,0.1);border-radius:10px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C0C0C0" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:4px;">شروحات محدثة</div>
+      <div style="font-size:10px;color:#555;">شروحات باستمرار</div>
+    </div>
+    <div style="background:linear-gradient(135deg,#111,#1a1a1a);border:1px solid #222;border-radius:16px;padding:16px 10px;text-align:center;">
+      <div style="width:36px;height:36px;background:rgba(192,192,192,0.1);border-radius:10px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C0C0C0" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:4px;">DZD STORE</div>
+      <div style="font-size:10px;color:#555;">متجرك الموثوق</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:20px;padding-top:16px;border-top:1px solid #1a1a1a;">
+    <div style="font-size:13px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#fff,#C0C0C0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;direction:ltr;">DZD FLIX</div>
+    <div style="font-size:10px;color:#333;margin-top:4px;">© 2026 جميع الحقوق محفوظة</div>
+  </div>
+</div>
+
+<script>
+  function toggleMenu() {
+    const m = document.getElementById('sideMenu');
+    m.style.display = m.style.display === 'none' ? 'block' : 'none';
+  }
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('sideMenu');
+    if (menu && !e.target.closest('#sideMenu') && !e.target.closest('button[onclick="toggleMenu()"]')) {
+      menu.style.display = 'none';
+    }
+  });
+
+  function toggleSpeedBanner() {
+    const content = document.getElementById('speedBannerContent');
+    const arrow = document.getElementById('speedBannerArrow');
+    const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+    if (isOpen) {
+      content.style.maxHeight = '0px';
+      arrow.style.transform = 'rotate(0deg)';
+    } else {
+      content.style.maxHeight = content.scrollHeight + 'px';
+      arrow.style.transform = 'rotate(-90deg)';
+    }
+  }
+
+  // ===== Device Wizard =====
+  const sectionLabels = {
+    samsung: 'قسم Samsung TV',
+    lg: 'قسم LG TV',
+    android: 'قسم Android',
+    apple: 'قسم Apple',
+    windows: 'قسم Windows',
+    mac: 'قسم Mac'
+  };
+
+  function wizardShow(stepId) {
+    ['wizardStep1','wizardStep2','wizardStep3','wizardResult'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = id === stepId ? 'block' : 'none';
+    });
+    // Recalculate height
+    const content = document.getElementById('deviceFinderContent');
+    if (content && content.style.maxHeight !== '0px') {
+      content.style.maxHeight = content.scrollHeight + 200 + 'px';
+    }
+  }
+
+  function wizardStep2(type) { wizardShow('wizardStep2'); }
+  function wizardStep3() { wizardShow('wizardStep3'); }
+  function wizardBack() { wizardShow('wizardStep1'); }
+  function wizardBack2() { wizardShow('wizardStep2'); }
+
+  function wizardDirect(section) {
+    const label = sectionLabels[section] || section;
+    const images = {
+      samsung: 'https://i.ibb.co/67GtwsVq/IMG-9223.png',
+      lg: 'https://i.ibb.co/Z6D8M1bs/IMG-9224.webp',
+      android: 'https://i.ibb.co/nqD0DNFB/IMG-9244.jpg',
+      apple: 'https://i.ibb.co/2YSKNxNr/IMG-9219.jpg',
+      windows: 'https://i.ibb.co/V0h7qm2V/IMG-9241.jpg',
+      mac: 'https://i.ibb.co/2YSKNxNr/IMG-9219.jpg'
+    };
+    document.getElementById('wizardResultImg').src = images[section] || '';
+    document.getElementById('wizardResultText').textContent = 'القسم المناسب لك: ' + label;
+    document.getElementById('wizardGoBtn').onclick = function() {
+      // Close finder
+      const content = document.getElementById('deviceFinderContent');
+      const arrow = document.getElementById('deviceFinderArrow');
+      if (content) content.style.maxHeight = '0px';
+      if (arrow) arrow.style.transform = 'rotate(0deg)';
+      // Click the device button
+      setTimeout(() => {
+        const btn = document.querySelector(`.device-btn[onclick*="'${section}'"]`);
+        if (btn) { btn.scrollIntoView({ behavior:'smooth', block:'center' }); setTimeout(() => btn.click(), 300); }
+        wizardReset();
+      }, 350);
+    };
+    wizardShow('wizardResult');
+  }
+
+  function wizardReset() { wizardShow('wizardStep1'); }
+
+  function toggleDeviceFinder() {
+    const content = document.getElementById('deviceFinderContent');
+    const arrow = document.getElementById('deviceFinderArrow');
+    const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+    if (isOpen) {
+      content.style.maxHeight = '0px';
+      arrow.style.transform = 'rotate(0deg)';
+    } else {
+      content.style.maxHeight = content.scrollHeight + 'px';
+      arrow.style.transform = 'rotate(-90deg)';
+    }
+  }
+
+  // Remember the original location of the speed test block
+  let speedTestOriginalParent = null;
+  let speedTestOriginalNextSibling = null;
+
+  function moveSpeedTestAfter(panel) {
+    const wrap = document.getElementById('speedTestWrap');
+    if (!wrap || !panel) return;
+    if (!speedTestOriginalParent) {
+      speedTestOriginalParent = wrap.parentNode;
+      speedTestOriginalNextSibling = wrap.nextSibling;
+    }
+    panel.insertAdjacentElement('afterend', wrap);
+  }
+
+  function restoreSpeedTestPosition() {
+    const wrap = document.getElementById('speedTestWrap');
+    if (!wrap || !speedTestOriginalParent) return;
+    if (speedTestOriginalNextSibling) {
+      speedTestOriginalParent.insertBefore(wrap, speedTestOriginalNextSibling);
+    } else {
+      speedTestOriginalParent.appendChild(wrap);
+    }
+  }
+
+  // ===== Mini nav sync =====
+  function miniNavSelect(id) {
+    const btn = document.querySelector(`.device-btn[onclick*="'${id}'"]`);
+    if (btn) {
+      btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => btn.click(), 300);
+    }
+  }
+
+  function updateMiniNavActive(id) {
+    document.querySelectorAll('.mini-nav-btn').forEach(b => {
+      b.style.borderColor = b.dataset.device === id ? '#C0C0C0' : 'transparent';
+    });
+  }
+
+  // ===== Auto-detect device on load =====
+  (function() {
+    const ua = navigator.userAgent || '';
+    const banner = document.getElementById('autoDetectBanner');
+    const link = document.getElementById('autoDetectLink');
+    const text = document.getElementById('autoDetectText');
+    const icon = document.getElementById('autoDetectIcon');
+    let detected = null, label = '';
+
+    if (/iPhone|iPad|iPod/i.test(ua)) {
+      detected = 'apple'; label = 'يبدو إنك تستخدم آيفون أو آيباد، اضغط هنا للتطبيقات المناسبة'; icon.textContent = '📱';
+    } else if (/Android/i.test(ua)) {
+      detected = 'android'; label = 'يبدو إنك تستخدم جهاز أندرويد، اضغط هنا للتطبيقات المناسبة'; icon.textContent = '🤖';
+    } else if (/Windows/i.test(ua)) {
+      detected = 'windows'; label = 'يبدو إنك تستخدم جهاز كمبيوتر، اضغط هنا للتطبيقات المناسبة'; icon.textContent = '💻';
+    }
+
+    if (detected) {
+      text.textContent = label;
+      banner.style.display = 'block';
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const btn = document.querySelector(`.device-btn[onclick*="'${detected}'"]`);
+        if (btn) { btn.scrollIntoView({ behavior:'smooth', block:'center' }); setTimeout(() => btn.click(), 300); }
+      });
+    }
+  })();
+
+  // ===== Auto-open on load: URL hash takes priority over saved localStorage device =====
+  function openFromHash() {
+    const hash = window.location.hash.replace('#', '');
+    return hash || null;
+  }
+  function selectDevice(id, event) {
+    const btn = event.currentTarget;
+    const panel = document.getElementById('panel-' + id);
+    const isActive = btn.classList.contains('active');
+
+    // Close speed test and device finder banners if open
+    const speedContent = document.getElementById('speedBannerContent');
+    const speedArrow = document.getElementById('speedBannerArrow');
+    if (speedContent && speedContent.style.maxHeight && speedContent.style.maxHeight !== '0px') {
+      speedContent.style.maxHeight = '0px';
+      if (speedArrow) speedArrow.style.transform = 'rotate(0deg)';
+    }
+    const finderContent = document.getElementById('deviceFinderContent');
+    const finderArrow = document.getElementById('deviceFinderArrow');
+    if (finderContent && finderContent.style.maxHeight && finderContent.style.maxHeight !== '0px') {
+      finderContent.style.maxHeight = '0px';
+      if (finderArrow) finderArrow.style.transform = 'rotate(0deg)';
+    }
+
+    document.querySelectorAll('.apps-panel.visible').forEach(p => {
+      p.classList.add('closing');
+      p.classList.remove('visible');
+      setTimeout(() => p.classList.remove('closing'), 200);
+    });
+    document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+
+    // Always restore speed test to its original position first
+    restoreSpeedTestPosition();
+
+    if (!isActive && panel) {
+      btn.classList.add('active');
+      updateMiniNavActive(id);
+      try { history.replaceState(null, '', '#' + id); } catch(e) {}
+
+      const grid = document.querySelector('.devices-grid');
+      if (grid) {
+        const top = grid.getBoundingClientRect().top + window.pageYOffset - 90;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+
+      setTimeout(() => {
+        panel.classList.add('visible');
+        moveSpeedTestAfter(panel);
+      }, 10);
+      try { localStorage.setItem('dzd_last_device', id); } catch(e) {}
+    } else {
+      updateMiniNavActive(null);
+      try { history.replaceState(null, '', window.location.pathname); } catch(e) {}
+      try { localStorage.removeItem('dzd_last_device'); } catch(e) {}
+    }
+  }
+
+  function toggleFaq(item) {
+    const content = item.querySelector('.faq-content');
+    const arrow = item.querySelector('.faq-arrow');
+    const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+    document.querySelectorAll('.faq-content').forEach(c => { c.style.maxHeight = '0px'; });
+    document.querySelectorAll('.faq-arrow').forEach(a => { a.style.transform = 'rotate(0deg)'; });
+    if (!isOpen) {
+      content.style.maxHeight = content.scrollHeight + 'px';
+      arrow.style.transform = 'rotate(-90deg)';
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', function() {
+    try {
+      const hashDevice = openFromHash();
+      const savedDevice = localStorage.getItem('dzd_last_device');
+      const targetDevice = hashDevice || savedDevice;
+      if (targetDevice) {
+        const btn = document.querySelector(`.device-btn[onclick*="'${targetDevice}'"]`);
+        if (btn) {
+          setTimeout(() => btn.click(), hashDevice ? 300 : 100);
+        }
+      }
+    } catch(e) {}
+  });
+
+  function playVideo(url) {
+    if (!url) { alert('الفيديو قيد الإضافة قريباً'); return; }
+    const modal = document.getElementById('videoModal');
+    const video = document.getElementById('modalVideo');
+    video.src = url;
+    modal.classList.add('open');
+    video.play().catch(() => {});
+  }
+
+  function showImage() {
+    const modal = document.getElementById('imgModal');
+    modal.classList.add('open');
+  }
+
+  function closeVideoBtn() {
+    const modal = document.getElementById('videoModal');
+    const video = document.getElementById('modalVideo');
+    video.pause();
+    video.src = '';
+    modal.classList.remove('open');
+  }
+
+  function closeImgModal() {
+    document.getElementById('imgModal').classList.remove('open');
+  }
+
+  document.getElementById('videoModal').addEventListener('click', function(e) {
+    if (e.target === this) closeVideoBtn();
+  });
+
+  // Hide splash screen after a visible delay
+  window.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+      const splash = document.getElementById('splashScreen');
+      if (splash) {
+        splash.style.opacity = '0';
+        setTimeout(() => { splash.style.display = 'none'; }, 400);
+      }
+    }, 1300);
+  });
+
+  function copyPageLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      const span = btn.querySelector('span');
+      const original = span.textContent;
+      span.textContent = 'تم نسخ الرابط ✓';
+      setTimeout(() => { span.textContent = original; }, 1500);
+    }).catch(() => {});
+  }
+
+  // Dynamic last updated month/year in Arabic
+  (function() {
+    const arabicMonths = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    const now = new Date();
+    const el = document.getElementById('lastUpdatedDate');
+    if (el) el.textContent = arabicMonths[now.getMonth()] + ' ' + now.getFullYear();
+  })();
+
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  const miniNav = document.getElementById('miniNav');
+  window.addEventListener('scroll', function() {
+    if (window.pageYOffset > 500) {
+      backToTopBtn.style.display = 'flex';
+      if (miniNav) miniNav.style.display = 'block';
+    } else {
+      backToTopBtn.style.display = 'none';
+      if (miniNav) miniNav.style.display = 'none';
+    }
+  });
+  backToTopBtn.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+<div style="max-width:700px;margin:28px auto 36px;padding:0 16px;">
+  <div style="background:#111;border:1px solid #2a2a2a;border-radius:18px;padding:28px 20px;text-align:center;">
+    <div style="font-size:28px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#fff,#C0C0C0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;direction:ltr;">DZD STORE</div>
+    <div style="margin-top:12px;color:#bdbdbd;font-size:14px;line-height:1.8;">الاشتراك الجديد أو التجديد متوفر عبر متجرنا الرسمي.</div>
+    <a href="https://dzd-tv.com" target="_blank" style="display:inline-block;margin-top:18px;background:#fff;color:#000;text-decoration:none;padding:12px 26px;border-radius:12px;font-weight:800;">زيارة المتجر</a>
+  </div>
+</div>
+
 </body>
 </html>
