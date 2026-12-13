@@ -1576,11 +1576,11 @@
       el.innerHTML='<div class="big">'+sb[0]+'</div><h4>'+sb[1]+'</h4><p>'+sb[2]+'</p>'; hd.insertAdjacentElement('afterend',el); anchor=el; }
     if(id!=='browser'){
       var d=document.createElement('details'); d.className='creds';
-      d.innerHTML='<summary>🔑 بياناتي — انسخها بضغطة <span>اختياري ‹</span></summary><div class="cb">'+
+      d.innerHTML='<summary>🔑 احفظ بيانات اشتراكك وانسخها بسرعة <span>‹</span></summary><div class="cb">'+
         (SERVER[id]?'<div><label>رقم الخادم</label><div class="fr"><input value="1177" readonly><button type="button" data-c="s">نسخ</button></div></div>':'')+
         '<div><label>اسم المستخدم</label><div class="fr"><input data-k="u" placeholder="من رسالة الاشتراك" autocomplete="off"><button type="button" data-c="u">نسخ</button></div></div>'+
         '<div><label>كلمة المرور</label><div class="fr"><input data-k="p" placeholder="من رسالة الاشتراك" autocomplete="off"><button type="button" data-c="p">نسخ</button></div></div>'+
-        '<button type="button" class="all">نسخ كل البيانات</button><div class="note">تنحفظ على جهازك بس، وما تنرسل لأي مكان</div></div>';
+        '<button type="button" class="all">نسخ كل البيانات</button><div class="note">اكتبها مرة وحدة من رسالة الاشتراك، وتنحفظ على جهازك بس</div></div>';
       d.querySelectorAll('input[data-k]').forEach(function(i){ i.value=creds[i.dataset.k]; i.addEventListener('input',function(){ creds[i.dataset.k]=i.value.trim(); saveCreds(); }); });
       d.querySelectorAll('button[data-c]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.c; copy(k==='s'?'1177':creds[k],b); }); });
       d.querySelector('.all').addEventListener('click',function(){ var t=(SERVER[id]?'الخادم: 1177\n':'')+'اسم المستخدم: '+creds.u+'\nكلمة المرور: '+creds.p; copy(creds.u||creds.p?t:'',this); });
