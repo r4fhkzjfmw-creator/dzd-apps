@@ -1923,8 +1923,8 @@
   NEW.forEach(function(n){ if(today>n[2]) return; var p=document.getElementById('panel-'+n[0]); if(!p) return;
     p.querySelectorAll('.app-row .app-name').forEach(function(el){ if(el.firstChild&&el.firstChild.textContent.trim()===n[1]&&!el.querySelector('.new-badge')){ var b=document.createElement('span'); b.className='new-badge'; b.textContent='جديد'; el.appendChild(b); } }); });
   /* ---- tips per section ---- */
-  var TIPS={samsung:'تأكد إن الشاشة متصلة بالإنترنت، وإذا ما لقيت التطبيق في المتجر حدّث برنامج الشاشة من الإعدادات.',
-    lg:'إذا ما طلع التطبيق في LG Content Store، تأكد إن منطقة الشاشة مضبوطة على السعودية.',
+  var TIPS={samsung:'إذا لم تجد التطبيق: تأكد إن شاشتك سامسونج موديل 2022 إلى 2027، لأن التطبيق يتحمل على الشاشات الحديثة بس.',
+    lg:'إذا لم تجد التطبيق: تأكد إن شاشتك LG موديل 2016 إلى 2027، لأن التطبيق يتحمل على الشاشات الحديثة بس.',
     android:'إذا طلع لك تنبيه «مصادر غير معروفة» فعّل السماح لتطبيق Downloader من الإعدادات.',
     apple:'بعد التثبيت إذا التطبيق طلب إذن الشبكة المحلية اضغط «سماح».',
     windows:'تطبيقات Microsoft Store تتحدث تلقائياً، فما تحتاج تنزّلها من جديد.',
