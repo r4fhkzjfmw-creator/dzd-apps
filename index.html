@@ -193,6 +193,69 @@
   .st-done-ic{font-size:26px;margin-bottom:4px}
   .st-done b{display:block;color:#4ade80;font-size:14px;margin-bottom:8px}
   .st-done a{display:inline-block;font-size:12px;font-weight:700;color:#ccc;text-decoration:none;border:1px solid #333;border-radius:20px;padding:6px 14px}
+
+  /* ===== v2 extras ===== */
+  #panel-apple .app-actions>a.app-btn,#panel-mac .app-actions>a.app-btn{order:2}
+  #panel-apple .app-actions>div,#panel-mac .app-actions>div{margin-top:0!important}
+  .hero{position:relative;isolation:isolate;overflow:hidden}
+  .hero-fx{position:absolute;inset:0;z-index:-1;pointer-events:none}
+  .hero-fx i{position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(70px);opacity:.22;animation:blob 14s ease-in-out infinite alternate}
+  .hero-fx i:nth-child(1){background:#9a9a9a;top:-120px;right:-60px}
+  .hero-fx i:nth-child(2){background:#8a7142;bottom:-150px;left:-80px;animation-duration:18s}
+  .hero-fx i:nth-child(3){background:#3b3b3b;top:20%;left:35%;width:180px;height:180px;animation-duration:22s}
+  @keyframes blob{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,30px) scale(1.25)}}
+  .news-bar{display:flex;align-items:center;gap:10px;max-width:700px;margin:10px auto 0;padding:10px 14px;background:#121212;border:1px solid #262626;border-radius:14px;font-size:12px;color:#ddd;width:calc(100% - 32px);box-sizing:border-box}
+  .news-bar b{background:#fff;color:#000;border-radius:20px;padding:2px 9px;font-size:10px;flex:none}
+  .news-bar a{color:#fff;font-weight:700;text-decoration:none;flex:1}
+  .news-bar button{background:none;border:0;color:#666;font-size:16px;cursor:pointer;padding:0 4px}
+  .quiz-open{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 12px;padding:13px;border-radius:14px;background:#161616;border:1.5px dashed #3a3a3a;color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+  .quiz-open small{font-size:10px;color:#777;font-weight:600}
+  .sec-bn{position:relative;overflow:hidden;margin:12px 16px 4px;padding:16px;border-radius:16px;border:1px solid #262626;background:radial-gradient(120% 160% at 100% 0%,var(--c,#2a2a2a) 0%,#0e0e0e 65%)}
+  .sec-bn h4{margin:0 0 4px;font-size:16px;color:#fff}
+  .sec-bn p{margin:0;font-size:11.5px;color:#9a9a9a;line-height:1.6}
+  .sec-bn .big{position:absolute;left:12px;bottom:-14px;font-size:70px;opacity:.12;line-height:1}
+  .creds{margin:8px 16px 6px;border:1px solid #232323;border-radius:14px;background:#0f0f0f;overflow:hidden}
+  .creds>summary{list-style:none;cursor:pointer;padding:11px 14px;font-size:13px;font-weight:700;color:#fff;display:flex;justify-content:space-between;align-items:center}
+  .creds>summary::-webkit-details-marker{display:none}
+  .creds>summary span{font-size:10px;color:#666;font-weight:600}
+  .creds .cb{padding:0 14px 12px;display:grid;gap:8px}
+  .creds label{font-size:10px;color:#777}
+  .creds .fr{display:flex;gap:6px}
+  .creds input{flex:1;min-width:0;background:#161616;border:1px solid #2a2a2a;border-radius:10px;color:#fff;font:inherit;font-size:13px;padding:9px 10px;direction:ltr;text-align:left}
+  .creds .fr button,.creds .all{background:#fff;color:#000;border:0;border-radius:10px;font:inherit;font-size:11px;font-weight:800;padding:0 12px;cursor:pointer}
+  .creds .all{padding:10px;background:#1e1e1e;color:#fff;border:1px solid #333}
+  .creds .note{font-size:10px;color:#555;text-align:center}
+  .done-btn{grid-column:1/-1;background:#161616;border:1.5px solid #2f2f2f;color:#fff;border-radius:12px;font:inherit;font-size:13px;font-weight:800;padding:11px;cursor:pointer}
+  .rate{grid-column:1/-1;display:none;text-align:center;padding:12px;border:1px solid #262626;border-radius:12px;background:#111}
+  .rate.show{display:block;animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
+  .rate p{margin:0 0 8px;font-size:13px;color:#fff;font-weight:700}
+  .rate .stars{display:flex;justify-content:center;gap:6px;direction:ltr}
+  .rate .stars button{background:none;border:0;font-size:28px;color:#333;cursor:pointer;padding:0;transition:transform .15s,color .15s}
+  .rate .stars button.on{color:#facc15;transform:scale(1.1)}
+  .rate .msg{margin-top:10px;font-size:12px;color:#bbb}
+  .rate .msg a{display:inline-block;margin-top:8px;color:#000;background:#fff;border-radius:20px;padding:6px 14px;font-weight:800;text-decoration:none}
+  .qr-btn{grid-column:1/-1;background:none;border:1px dashed #333;color:#aaa;border-radius:12px;font:inherit;font-size:12px;font-weight:700;padding:10px;cursor:pointer}
+  .dz-modal{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+  .dz-modal.open{display:flex}
+  .dz-card{width:100%;max-width:380px;background:#121212;border:1px solid #2a2a2a;border-radius:20px;padding:20px;color:#fff;position:relative;animation:pop .35s cubic-bezier(.34,1.56,.64,1)}
+  .dz-x{position:absolute;top:10px;left:12px;background:none;border:0;color:#777;font-size:22px;cursor:pointer}
+  .dz-card h3{margin:0 0 4px;font-size:17px}
+  .dz-card .qn{font-size:11px;color:#777;margin-bottom:14px}
+  .dz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .dz-opts button{background:#1a1a1a;border:1.5px solid #2a2a2a;color:#fff;border-radius:12px;font:inherit;font-size:13px;font-weight:700;padding:12px 8px;cursor:pointer}
+  .dz-opts button:active{border-color:#fff}
+  .dz-res{text-align:center}
+  .dz-res .ic{font-size:40px}
+  .dz-res .nm{font-size:22px;font-weight:900;margin:6px 0}
+  .dz-res p{font-size:12px;color:#999;line-height:1.7}
+  .dz-res .go{display:block;margin-top:12px;background:#fff;color:#000;border:0;border-radius:12px;font:inherit;font-weight:800;font-size:14px;padding:12px;width:100%;cursor:pointer}
+  #qrBox{display:grid;place-items:center;background:#fff;border-radius:14px;padding:14px;margin:12px auto;width:max-content}
+  .flash{animation:flash 1.6s ease 2}
+  @keyframes flash{0%,100%{box-shadow:none}50%{box-shadow:inset 0 0 0 2px #fff}}
+  .tap{animation:tap .25s ease}
+  @keyframes tap{50%{transform:scale(.94)}}
+  .confetti{position:fixed;top:-10px;width:8px;height:14px;z-index:10000;pointer-events:none;border-radius:2px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -272,7 +335,7 @@
   <div style="font-size:20px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#fff,#C0C0C0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;direction:ltr;">DZD FLIX</div>
 </div>
 
-<div class="hero">
+<div class="hero"><div class="hero-fx" aria-hidden="true"><i></i><i></i><i></i></div>
   <h1>التطبيقات وطريقة التفعيل</h1>
   <p>👌 اختر جهازك لعرض التطبيقات المناسبة له</p>
   <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; flex-wrap:wrap;">
@@ -437,6 +500,7 @@
   </div>
   <div class="section-title"><span>📱</span> <span style="color:#C0C0C0;">اختر القسم</span></div>
 
+  <button type="button" class="quiz-open" onclick="dzQuiz.open()"><span>🤔</span> وش أنسب تطبيق لي؟ <small>3 أسئلة سريعة</small></button>
   <div class="devices-grid">
     <div class="device-btn" onclick="selectDevice('samsung', event)">
       <div class="dev-icon" style="background:#fff;overflow:hidden;">
@@ -473,7 +537,7 @@
       <div class="dev-icon" style="overflow:hidden;">
         <img src="https://i.ibb.co/V0h7qm2V/IMG-9241.jpg" style="width:46px;height:46px;object-fit:cover;border-radius:12px;" alt="Windows" loading="lazy">
       </div>
-      <div class="dev-name">Windows</div>
+      <div class="dev-name">Microsoft</div>
       <div class="dev-sub">أجهزة الكمبيوتر</div>
     </div>
 
@@ -600,8 +664,8 @@
           <div class="app-name">Downloader</div>
           <div class="app-store">افضل تطبيق مشاهدة</div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
-            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">📥 كود: 444089</span>
-            <button onclick="navigator.clipboard.writeText('444089');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">📥 كود: 4999084</span>
+            <button onclick="navigator.clipboard.writeText('4999084');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
           </div>
         </div>
       </div>
@@ -653,7 +717,7 @@
   <div class="apps-panel" id="panel-windows">
     <div class="apps-panel-header">
       <div class="apps-panel-title">
-        <img src="https://i.ibb.co/V0h7qm2V/IMG-9241.jpg" style="width:24px;height:24px;object-fit:cover;border-radius:6px;" loading="lazy"> تطبيقات Windows <span style="background:rgba(74,222,128,0.15);color:#4ade80;border:1px solid rgba(74,222,128,0.3);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:600;">Windows</span>
+        <img src="https://i.ibb.co/V0h7qm2V/IMG-9241.jpg" style="width:24px;height:24px;object-fit:cover;border-radius:6px;" loading="lazy"> تطبيقات Microsoft <span style="background:rgba(74,222,128,0.15);color:#4ade80;border:1px solid rgba(74,222,128,0.3);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:600;">Windows</span>
       </div>
     </div>
 
@@ -1084,7 +1148,7 @@
     lg: 'قسم LG TV',
     android: 'قسم Android',
     apple: 'قسم Apple',
-    windows: 'قسم Windows',
+    windows: 'قسم Microsoft',
     mac: 'قسم Mac',
     browser: 'قسم المتصفح'
   };
@@ -1399,7 +1463,7 @@
 
   var WA='966547293316';
   var names={samsung:'شاشة Samsung',lg:'شاشة LG',android:'جهاز أندرويد',apple:'آيفون / آيباد',windows:'كمبيوتر ويندوز',mac:'جهاز ماك',browser:'المتصفح'};
-  var recommended={samsung:'0Player',lg:'0Player',android:'Downloader|444089',apple:'VAR Player',windows:'DZD',mac:'VAR Player'};
+  var recommended={samsung:'0Player',lg:'0Player',android:'Downloader|4999084',apple:'VAR Player',windows:'DZD',mac:'VAR Player'};
   var login=['افتح التطبيق واكتب كود الخادم 1177 (تقدر تنسخه من الزر الأصفر)','أدخل اسم المستخدم وكلمة المرور من رسالة اشتراكك','اضغط دخول واستمتع بالمشاهدة'];
   var steps={
     'android|NEXT+':['حمّل التطبيق من Google Play'].concat(login),
@@ -1463,6 +1527,113 @@
       '<a class="pf-pro" href="https://dzd-tv.com/dzd-pro/c813164537" target="_blank" rel="noopener">اشترك / جدد PRO</a>';
     panel.appendChild(foot);
   });
+})();
+</script>
+
+<div class="dz-modal" id="dzModal" onclick="if(event.target===this)dzModal.close()"><div class="dz-card"><button class="dz-x" onclick="dzModal.close()" aria-label="إغلاق">×</button><div id="dzBody"></div></div></div>
+<script>
+(function(){
+  var WA='966547293316';
+  // ---- haptic on every copy ----
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){ var ow=navigator.clipboard.writeText.bind(navigator.clipboard);
+    navigator.clipboard.writeText=function(t){ try{navigator.vibrate&&navigator.vibrate(18)}catch(e){} return ow(t); }; } }catch(e){}
+  document.addEventListener('click',function(e){ var b=e.target.closest('button,.app-btn'); if(!b) return; b.classList.remove('tap'); void b.offsetWidth; b.classList.add('tap'); },true);
+  document.addEventListener('click',function(e){ if(e.target.closest('.steps-box li')){ try{navigator.vibrate&&navigator.vibrate(12)}catch(x){} } },true);
+
+  // ---- modal helper ----
+  var M=document.getElementById('dzModal'), body=document.getElementById('dzBody');
+  window.dzModal={open:function(html){body.innerHTML=html;M.classList.add('open');},close:function(){M.classList.remove('open');body.innerHTML='';}};
+
+  // ---- news bar (edit NEWS to change) ----
+  var NEWS={id:'n1',tag:'جديد',text:'تطبيق DZD صار متاح على Microsoft Store',href:'#windows'};
+  var dismissed=false; try{dismissed=localStorage.getItem('dzd_news')===NEWS.id}catch(e){}
+  var hero=document.querySelector('.hero');
+  if(hero&&!dismissed){ var nb=document.createElement('div'); nb.className='news-bar';
+    nb.innerHTML='<b>'+NEWS.tag+'</b><a href="'+NEWS.href+'">'+NEWS.text+' ←</a><button aria-label="إخفاء">×</button>';
+    nb.querySelector('a').addEventListener('click',function(e){ e.preventDefault(); openDev(NEWS.href.slice(1)); });
+    nb.querySelector('button').addEventListener('click',function(){ nb.remove(); try{localStorage.setItem('dzd_news',NEWS.id)}catch(e){} });
+    hero.parentNode.insertBefore(nb,hero); }
+
+  function openDev(d){ var btn=document.querySelector('.device-btn[onclick*="\''+d+'\'"]'); if(btn) btn.click(); }
+
+  // ---- section banners ----
+  var SB={samsung:['📺','شاهد على شاشة سامسونج','نزّل التطبيق من متجر الشاشة وفعّل اشتراكك بدقيقة','#1a2a55'],
+    lg:['📺','شاهد على شاشة LG','نزّل التطبيق من LG Content Store وفعّل بسهولة','#4a1424'],
+    android:['📱','أندرويد وأجهزة TV Box','جوال، تابلت، أو رسيفر أندرويد — كلها تشتغل','#173a1f'],
+    apple:['🍎','آيفون وآيباد','نزّل التطبيق من App Store واكتب بياناتك','#2a2a2a'],
+    windows:['💻','كمبيوتر ويندوز','تطبيقات رسمية من Microsoft Store','#10263a'],
+    mac:['💻','أجهزة ماك','نفس تطبيق الآيفون يشتغل على الماك','#2a2a2a'],
+    browser:['🌐','من المتصفح مباشرة','بدون تحميل أي تطبيق','#1f1f1f']};
+  var SERVER={android:1,apple:1,windows:1,mac:1};
+  var creds={u:'',p:''}; try{var c=JSON.parse(localStorage.getItem('dzd_creds')||'{}');creds.u=c.u||'';creds.p=c.p||''}catch(e){}
+  function saveCreds(){ try{localStorage.setItem('dzd_creds',JSON.stringify(creds))}catch(e){} document.querySelectorAll('.creds input[data-k]').forEach(function(i){ if(document.activeElement!==i) i.value=creds[i.dataset.k]; }); }
+  function copy(t,btn){ if(!t){ btn.textContent='فاضي'; setTimeout(function(){btn.textContent='نسخ'},1000); return; } navigator.clipboard.writeText(t).then(function(){ var o=btn.textContent; btn.textContent='تم ✓'; setTimeout(function(){btn.textContent=o},1200); }); }
+
+  document.querySelectorAll('.apps-panel').forEach(function(panel){
+    var id=panel.id.replace('panel-',''), hd=panel.querySelector('.apps-panel-header'); if(!hd) return;
+    var sb=SB[id]; var anchor=hd;
+    if(sb){ var el=document.createElement('div'); el.className='sec-bn'; el.style.setProperty('--c',sb[3]);
+      el.innerHTML='<div class="big">'+sb[0]+'</div><h4>'+sb[1]+'</h4><p>'+sb[2]+'</p>'; hd.insertAdjacentElement('afterend',el); anchor=el; }
+    if(id!=='browser'){
+      var d=document.createElement('details'); d.className='creds';
+      d.innerHTML='<summary>🔑 بياناتي — انسخها بضغطة <span>اختياري ‹</span></summary><div class="cb">'+
+        (SERVER[id]?'<div><label>رقم الخادم</label><div class="fr"><input value="1177" readonly><button type="button" data-c="s">نسخ</button></div></div>':'')+
+        '<div><label>اسم المستخدم</label><div class="fr"><input data-k="u" placeholder="من رسالة الاشتراك" autocomplete="off"><button type="button" data-c="u">نسخ</button></div></div>'+
+        '<div><label>كلمة المرور</label><div class="fr"><input data-k="p" placeholder="من رسالة الاشتراك" autocomplete="off"><button type="button" data-c="p">نسخ</button></div></div>'+
+        '<button type="button" class="all">نسخ كل البيانات</button><div class="note">تنحفظ على جهازك بس، وما تنرسل لأي مكان</div></div>';
+      d.querySelectorAll('input[data-k]').forEach(function(i){ i.value=creds[i.dataset.k]; i.addEventListener('input',function(){ creds[i.dataset.k]=i.value.trim(); saveCreds(); }); });
+      d.querySelectorAll('button[data-c]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.c; copy(k==='s'?'1177':creds[k],b); }); });
+      d.querySelector('.all').addEventListener('click',function(){ var t=(SERVER[id]?'الخادم: 1177\n':'')+'اسم المستخدم: '+creds.u+'\nكلمة المرور: '+creds.p; copy(creds.u||creds.p?t:'',this); });
+      anchor.insertAdjacentElement('afterend',d);
+    }
+    // done + rating + QR in footer
+    var foot=panel.querySelector('.panel-foot'); if(!foot) return;
+    var db=document.createElement('button'); db.type='button'; db.className='done-btn'; db.textContent='✅ فعّلت؟ اضغط هنا';
+    var rt=document.createElement('div'); rt.className='rate';
+    rt.innerHTML='<p>🎉 مبروك! كيف كانت التجربة؟</p><div class="stars">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-n="'+n+'" aria-label="'+n+'">★</button>'}).join('')+'</div><div class="msg"></div>';
+    db.addEventListener('click',function(){ db.style.display='none'; rt.classList.add('show'); confetti(); try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(e){} });
+    rt.querySelectorAll('.stars button').forEach(function(b){ b.addEventListener('click',function(){ var n=+b.dataset.n;
+      rt.querySelectorAll('.stars button').forEach(function(x){ x.classList.toggle('on',+x.dataset.n<=n); });
+      var m=rt.querySelector('.msg');
+      if(n>=4) m.innerHTML='شكراً لك ❤️ يسعدنا تقييمك<br><a href="https://dzd-tv.com" target="_blank" rel="noopener">زر المتجر</a>';
+      else m.innerHTML='نبي نحسّن تجربتك، قول لنا وش صار<br><a href="https://wa.me/'+WA+'?text='+encodeURIComponent('تقييمي '+n+'/5 للتفعيل، وعندي ملاحظة:')+'" target="_blank" rel="noopener">أرسل ملاحظتك</a>'; }); });
+    var qb=document.createElement('button'); qb.type='button'; qb.className='qr-btn'; qb.textContent='📱 تفعّل على الشاشة؟ افتح الخطوات على جوالك';
+    qb.addEventListener('click',function(){ showQR(id); });
+    foot.insertBefore(qb,foot.firstChild); foot.insertBefore(rt,foot.firstChild); foot.insertBefore(db,foot.firstChild);
+  });
+
+  function confetti(){ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; var cs=['#fff','#C0C0C0','#facc15','#4ade80','#e7c983'];
+    for(var i=0;i<60;i++){ var c=document.createElement('i'); c.className='confetti'; c.style.left=Math.random()*100+'vw'; c.style.background=cs[i%cs.length];
+      c.style.animationDuration=(1.6+Math.random()*1.6)+'s'; c.style.animationDelay=(Math.random()*.4)+'s'; document.body.appendChild(c); setTimeout(function(x){return function(){x.remove()}}(c),3800); } }
+
+  var qrLib=null;
+  function showQR(id){ var url='https://apps.dzd-tv.com/#'+id;
+    dzModal.open('<h3>امسح الكود بجوالك</h3><div class="qn">تنفتح لك خطوات التفعيل على الجوال وأنت قدام الشاشة</div><div id="qrBox">...</div><div class="qn" style="text-align:center;direction:ltr">'+url+'</div>');
+    function draw(){ var b=document.getElementById('qrBox'); if(!b) return; b.innerHTML=''; new QRCode(b,{text:url,width:200,height:200,correctLevel:QRCode.CorrectLevel.M}); }
+    if(window.QRCode) return draw();
+    if(!qrLib){ qrLib=document.createElement('script'); qrLib.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; document.head.appendChild(qrLib); }
+    qrLib.addEventListener('load',draw); qrLib.addEventListener('error',function(){ var b=document.getElementById('qrBox'); if(b) b.textContent='تعذّر تحميل الكود'; }); }
+
+  // ---- quiz ----
+  var DEV=[['samsung','📺 سامسونج'],['lg','📺 LG'],['android','📱 أندرويد'],['apple','🍎 آيفون / آيباد'],['windows','💻 ويندوز'],['mac','💻 ماك'],['browser','🌐 متصفح بس']];
+  var PICK={android:{easy:['Downloader','4999084'],quality:['NEXT+']},windows:{easy:['DZD'],quality:['Stream House']}};
+  var REC={samsung:'0Player',lg:'0Player',apple:'VAR Player',mac:'VAR Player',browser:'المتصفح'};
+  var st={};
+  function q1(){ st={}; dzModal.open('<h3>وش جهازك؟</h3><div class="qn">سؤال 1 من 3</div><div class="dz-opts">'+DEV.map(function(d){return '<button data-d="'+d[0]+'">'+d[1]+'</button>'}).join('')+'</div>');
+    body.querySelectorAll('[data-d]').forEach(function(b){ b.onclick=function(){ st.d=b.dataset.d; q2(); }; }); }
+  function q2(){ dzModal.open('<h3>وش يهمك أكثر؟</h3><div class="qn">سؤال 2 من 3</div><div class="dz-opts"><button data-p="easy">⚡ الأسهل والأسرع</button><button data-p="quality">💎 أفضل جودة</button></div>');
+    body.querySelectorAll('[data-p]').forEach(function(b){ b.onclick=function(){ st.p=b.dataset.p; q3(); }; }); }
+  function q3(){ dzModal.open('<h3>أول مرة تفعّل؟</h3><div class="qn">سؤال 3 من 3</div><div class="dz-opts"><button data-f="1">ايه أول مرة</button><button data-f="0">لا، فعّلت قبل</button></div>');
+    body.querySelectorAll('[data-f]').forEach(function(b){ b.onclick=function(){ st.f=b.dataset.f==='1'; res(); }; }); }
+  function res(){ var pk=(PICK[st.d]&&PICK[st.d][st.p])||[REC[st.d]]; var nm=pk[0]+(pk[1]?' (كود '+pk[1]+')':'');
+    dzModal.open('<div class="dz-res"><div class="ic">🎯</div><div class="qn">أنسب تطبيق لك</div><div class="nm">'+nm+'</div><p>'+(st.f?'بنفتح لك القسم وشرح الخطوات جاهز، امشِ عليها وحدة وحدة.':'بنفتح لك القسم مباشرة.')+'</p><button class="go">افتح القسم ←</button><button class="dz-opts" style="all:unset;display:block;margin:10px auto 0;color:#777;font-size:12px;cursor:pointer" id="dzRe">أعد الأسئلة</button></div>');
+    body.querySelector('#dzRe').onclick=q1;
+    body.querySelector('.go').onclick=function(){ dzModal.close(); openDev(st.d);
+      setTimeout(function(){ var p=document.getElementById('panel-'+st.d); if(!p) return; var row=null;
+        p.querySelectorAll('.app-row').forEach(function(r){ var n=r.querySelector('.app-name'); if(!row&&n&&n.textContent.indexOf(pk[0])===0&&(!pk[1]||r.textContent.indexOf(pk[1])>-1)) row=r; });
+        row=row||p; row.scrollIntoView({behavior:'smooth',block:'center'}); row.classList.add('flash');
+        if(st.f){ var t=row.nextElementSibling; if(t&&t.classList.contains('steps-toggle')&&t.getAttribute('aria-expanded')!=='true') t.click(); } },500); }; }
+  window.dzQuiz={open:q1};
 })();
 </script>
 </body>
