@@ -122,6 +122,44 @@
     font-size: 20px; cursor: pointer; border-radius: 50%;
     width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
   }
+
+  /* ===== Modern additions ===== */
+  .ltr{direction:ltr;unicode-bidi:isolate}
+  .bn-wrap{max-width:700px;margin:0 auto 18px;padding:0 16px}
+  .bn-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:20px}
+  .bn-track::-webkit-scrollbar{display:none}
+  .bn{position:relative;flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:150px;padding:20px;border-radius:20px;text-decoration:none;color:#fff;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+  .bn-titan{background:radial-gradient(120% 140% at 0% 0%,#3a2e14 0%,#0d0d0d 55%),#0d0d0d;border-color:rgba(138,113,66,.45)}
+  .bn-pro{background:radial-gradient(120% 140% at 0% 0%,#2b2b2b 0%,#0d0d0d 55%),#0d0d0d}
+  .bn-win{background:radial-gradient(120% 140% at 0% 0%,#10263a 0%,#0d0d0d 55%),#0d0d0d;border-color:rgba(91,140,255,.3)}
+  .bn-glow{position:absolute;width:220px;height:220px;left:-60px;bottom:-120px;border-radius:50%;filter:blur(50px);opacity:.35;pointer-events:none}
+  .bn-titan .bn-glow{background:#8a7142}.bn-pro .bn-glow{background:#9a9a9a}.bn-win .bn-glow{background:#3b82f6}
+  .bn-body{position:relative;z-index:1;flex:1}
+  .bn-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;padding:3px 12px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);margin-bottom:8px}
+  .bn-titan .bn-tag{color:#e7c983;border-color:rgba(138,113,66,.6)}
+  .bn-title{font-size:19px;font-weight:900;line-height:1.35;margin-bottom:4px}
+  .bn-sub{font-size:12px;color:#9a9a9a;margin-bottom:10px}
+  .bn-cta{display:inline-block;font-size:12px;font-weight:800;background:#fff;color:#000;padding:7px 16px;border-radius:20px}
+  .bn-logo{position:relative;z-index:1;width:72px;height:72px;border-radius:18px;flex:none;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+  .bn-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+  .bn-dots button{width:7px;height:7px;border-radius:7px;border:0;background:#333;padding:0;cursor:pointer;transition:all .25s}
+  .bn-dots button.on{width:20px;background:#C0C0C0}
+  .rec-badge{display:inline-flex;align-items:center;gap:4px;margin-inline-start:6px;font-size:10px;font-weight:800;color:#000;background:linear-gradient(90deg,#f3d98b,#c9a44c);border-radius:20px;padding:2px 8px;vertical-align:middle}
+  .app-row.recommended{background:linear-gradient(90deg,rgba(201,164,76,.07),transparent 70%)}
+  .steps-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;background:#0d0d0d;border:0;border-top:1px dashed #1e1e1e;color:#bbb;font:inherit;font-size:12px;font-weight:700;padding:10px 16px;cursor:pointer}
+  .steps-toggle .chev{transition:transform .25s;color:#666}
+  .steps-toggle[aria-expanded=true] .chev{transform:rotate(-90deg)}
+  .steps-box{max-height:0;overflow:hidden;transition:max-height .3s ease;background:#0d0d0d}
+  .steps-box ol{list-style:none;margin:0;padding:4px 16px 14px;counter-reset:st}
+  .steps-box li{counter-increment:st;display:flex;gap:10px;align-items:flex-start;font-size:12px;color:#cfcfcf;line-height:1.7;margin-bottom:6px}
+  .steps-box li::before{content:counter(st);flex:none;width:20px;height:20px;border-radius:50%;background:#fff;color:#000;font-weight:900;font-size:11px;display:grid;place-items:center;margin-top:2px}
+  .panel-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px;border-top:1px solid #1e1e1e;background:#0f0f0f}
+  .panel-foot a{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:12px;font-weight:800;border-radius:12px;padding:11px 8px;transition:transform .15s}
+  .panel-foot a:active{transform:scale(.97)}
+  .pf-help{grid-column:1/-1;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.35);color:#4ade80}
+  .pf-titan{background:linear-gradient(135deg,#2a2210,#111);border:1px solid rgba(138,113,66,.55);color:#e7c983}
+  .pf-pro{background:#161616;border:1px solid #333;color:#ddd}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -205,12 +243,49 @@
   <p>👌 اختر جهازك لعرض التطبيقات المناسبة له</p>
   <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; flex-wrap:wrap;">
     <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(255,236,153,0.15); border:1px solid rgba(255,236,153,0.4); border-radius:20px; padding:5px 12px; font-size:11px; color:#ffe99a; font-weight:700;">
-      👥 +500 عميل زار هذا الأسبوع
+      ⚡ تفعيل فوري · دعم متواصل
     </div>
     <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(192,192,192,0.06); border:1px solid rgba(192,192,192,0.15); border-radius:20px; padding:5px 12px; font-size:11px; color:#888; font-weight:600;">
       🕒 آخر تحديث: <span id="lastUpdatedDate"></span>
     </div>
   </div>
+</div>
+
+<!-- ===== Banners ===== -->
+<div class="bn-wrap">
+  <div class="bn-track" id="bnTrack">
+    <a class="bn bn-titan" href="https://dzd-tv.com/dzd-titan/c664530915" target="_blank" rel="noopener">
+      <div class="bn-glow"></div>
+      <div class="bn-body">
+        <span class="bn-tag">VIP TITAN ★</span>
+        <div class="bn-title">الباقة الأقوى بجودة <span class="ltr">4K Native</span></div>
+        <div class="bn-sub">استقرار فائق · أولوية في الدعم</div>
+        <span class="bn-cta">اشترك الآن ←</span>
+      </div>
+      <img class="bn-logo" src="img/dz-logo.png" alt="" loading="lazy">
+    </a>
+    <a class="bn bn-pro" href="https://dzd-tv.com/dzd-pro/c813164537" target="_blank" rel="noopener">
+      <div class="bn-glow"></div>
+      <div class="bn-body">
+        <span class="bn-tag">DZD PRO</span>
+        <div class="bn-title">جودة <span class="ltr">FHD</span> لكل أجهزتك</div>
+        <div class="bn-sub">تفعيل فوري · دعم متواصل</div>
+        <span class="bn-cta">شوف الباقات ←</span>
+      </div>
+      <img class="bn-logo" src="img/dz-logo.png" alt="" loading="lazy">
+    </a>
+    <a class="bn bn-win" href="#windows" onclick="miniNavSelect('windows');return false;">
+      <div class="bn-glow"></div>
+      <div class="bn-body">
+        <span class="bn-tag">جديد</span>
+        <div class="bn-title">تطبيق <span class="ltr">DZD</span> صار في <span class="ltr">Microsoft Store</span></div>
+        <div class="bn-sub">ثبّته على الكمبيوتر بضغطة</div>
+        <span class="bn-cta">حمّله الحين ←</span>
+      </div>
+      <img class="bn-logo" src="img/dz-logo.png" alt="" loading="lazy">
+    </a>
+  </div>
+  <div class="bn-dots" id="bnDots"><button aria-label="1" class="on"></button><button aria-label="2"></button><button aria-label="3"></button></div>
 </div>
 
 <div id="autoDetectBanner" style="display:none; max-width:700px; margin:0 auto; padding:0 16px 16px;">
@@ -352,6 +427,13 @@
       <div class="dev-name">Apple</div>
       <div class="dev-sub">iPhone & iPad</div>
     </div>
+    <div class="device-btn" onclick="selectDevice('lg', event)">
+      <div class="dev-icon" style="background:#fff;overflow:hidden;">
+        <img src="https://i.ibb.co/Z6D8M1bs/IMG-9224.webp" style="width:36px;height:36px;object-fit:contain;border-radius:8px;" alt="LG" loading="lazy">
+      </div>
+      <div class="dev-name">LG TV</div>
+      <div class="dev-sub" style="min-height:28px;">تلفزيونات ال جي</div>
+    </div>
 
     <div class="device-btn" onclick="selectDevice('windows', event)">
       <div class="dev-icon" style="overflow:hidden;">
@@ -369,13 +451,6 @@
       <div class="dev-sub">لابتوبات ماك</div>
     </div>
 
-    <div class="device-btn" onclick="selectDevice('lg', event)">
-      <div class="dev-icon" style="background:#fff;overflow:hidden;">
-        <img src="https://i.ibb.co/Z6D8M1bs/IMG-9224.webp" style="width:36px;height:36px;object-fit:contain;border-radius:8px;" alt="LG" loading="lazy">
-      </div>
-      <div class="dev-name">LG TV</div>
-      <div class="dev-sub" style="min-height:28px;">تلفزيونات ال جي</div>
-    </div>
     <div class="device-btn" onclick="selectDevice('browser', event)">
       <div class="dev-icon" style="overflow:hidden;">
         <img src="img/dz-logo.png" style="width:46px;height:46px;object-fit:cover;border-radius:12px;" alt="DZD" loading="lazy">
@@ -1212,5 +1287,61 @@
   </div>
 </div>
 
+
+<script>
+(function(){
+  // banners: dots + autoplay
+  var tr=document.getElementById('bnTrack'), dots=[].slice.call(document.querySelectorAll('#bnDots button'));
+  if(tr){
+    var n=dots.length, i=0, timer;
+    function go(k){ i=(k+n)%n; var el=tr.children[i]; tr.scrollTo({left:el.offsetLeft-tr.offsetLeft,behavior:'smooth'}); }
+    dots.forEach(function(d,k){ d.addEventListener('click',function(){ go(k); restart(); }); });
+    tr.addEventListener('scroll',function(){ var w=tr.clientWidth+12; var k=Math.round(Math.abs(tr.scrollLeft)/w); dots.forEach(function(d,j){d.classList.toggle('on',j===k)}); i=k; },{passive:true});
+    function restart(){ clearInterval(timer); timer=setInterval(function(){ go(i+1); },5000); }
+    tr.addEventListener('touchstart',function(){clearInterval(timer)},{passive:true});
+    tr.addEventListener('touchend',restart,{passive:true});
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
+  }
+
+  var WA='966547293316';
+  var names={samsung:'شاشة Samsung',lg:'شاشة LG',android:'جهاز أندرويد',apple:'آيفون / آيباد',windows:'كمبيوتر ويندوز',mac:'جهاز ماك',browser:'المتصفح'};
+  var recommended={samsung:'0Player',lg:'0Player',android:'NEXT+',apple:'VAR Player',windows:'DZD',mac:'VAR Player'};
+  var login=['افتح التطبيق واكتب كود الخادم 1177 (تقدر تنسخه من الزر الأصفر)','أدخل اسم المستخدم وكلمة المرور من رسالة اشتراكك','اضغط دخول واستمتع بالمشاهدة'];
+  var steps={
+    'android|NEXT+':['حمّل التطبيق من Google Play'].concat(login),
+    'android|Home':['حمّل التطبيق من الزر'].concat(login),
+    'windows|NEXT+':['حمّل التطبيق من Microsoft Store'].concat(login),
+    'windows|Home':['حمّل التطبيق من Microsoft Store'].concat(login),
+    'windows|DZD':['حمّل التطبيق من Microsoft Store وثبّته','افتح التطبيق وسجّل دخول ببيانات اشتراكك'],
+    'browser|المتصفح':['اضغط «افتح الرابط» من أي متصفح','سجّل دخول ببيانات اشتراكك']
+  };
+  function dlSteps(code){ return ['حمّل تطبيق Downloader وافتحه','اكتب الكود '+code+' في خانة الرابط واضغط Go','ثبّت التطبيق اللي ينزل وافتحه','سجّل دخول ببيانات اشتراكك']; }
+
+  document.querySelectorAll('.apps-panel').forEach(function(panel){
+    var id=panel.id.replace('panel-','');
+    panel.querySelectorAll('.app-row').forEach(function(row){
+      var nm=row.querySelector('.app-name'); if(!nm) return;
+      var name=nm.textContent.trim();
+      if(recommended[id]===name){ row.classList.add('recommended'); var b=document.createElement('span'); b.className='rec-badge'; b.textContent='⭐ ننصح فيه'; nm.appendChild(b); }
+      var st=steps[id+'|'+name];
+      if(!st && name==='Downloader'){ var m=row.textContent.match(/(\d{5,})/); if(m) st=dlSteps(m[1]); }
+      if(!st) return;
+      var btn=document.createElement('button'); btn.type='button'; btn.className='steps-toggle'; btn.setAttribute('aria-expanded','false');
+      btn.innerHTML='<span>📋 طريقة التفعيل خطوة بخطوة</span><span class="chev">‹</span>';
+      var box=document.createElement('div'); box.className='steps-box';
+      var ol=document.createElement('ol'); st.forEach(function(t){ var li=document.createElement('li'); li.textContent=t; ol.appendChild(li); });
+      box.appendChild(ol);
+      btn.addEventListener('click',function(){ var open=btn.getAttribute('aria-expanded')==='true'; btn.setAttribute('aria-expanded',String(!open)); box.style.maxHeight=open?'0px':box.scrollHeight+'px'; });
+      row.insertAdjacentElement('afterend',box); row.insertAdjacentElement('afterend',btn);
+    });
+    var foot=document.createElement('div'); foot.className='panel-foot';
+    var msg=encodeURIComponent('السلام عليكم، أحتاج مساعدة في التفعيل على '+(names[id]||'جهازي'));
+    foot.innerHTML='<a class="pf-help" href="https://wa.me/'+WA+'?text='+msg+'" target="_blank" rel="noopener">💬 تحتاج مساعدة؟ كلمنا واتساب</a>'+
+      '<a class="pf-titan" href="https://dzd-tv.com/dzd-titan/c664530915" target="_blank" rel="noopener">★ اشترك / جدد TITAN</a>'+
+      '<a class="pf-pro" href="https://dzd-tv.com/dzd-pro/c813164537" target="_blank" rel="noopener">اشترك / جدد PRO</a>';
+    panel.appendChild(foot);
+  });
+})();
+</script>
 </body>
 </html>
