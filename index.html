@@ -331,6 +331,16 @@
   .ans .a b{display:block;color:#fff;margin-bottom:4px;font-size:13px}
   .ans .wa{display:block;text-align:center;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.35);color:#4ade80;border-radius:12px;padding:10px;font-weight:800;text-decoration:none;font-size:13px}
   @media (display-mode: standalone){ .header{padding-top:calc(14px + env(safe-area-inset-top))!important} #miniNav{padding-top:env(safe-area-inset-top)!important} }
+
+  .bn-renew{background:radial-gradient(120% 140% at 0% 0%,#1d2a1d 0%,#0d0d0d 55%),#0d0d0d;border-color:rgba(74,222,128,.25)}
+  .bn-two{background:radial-gradient(120% 140% at 0% 0%,#2a1d33 0%,#0d0d0d 55%),#0d0d0d;border-color:rgba(168,85,247,.25)}
+  .bn-help{background:radial-gradient(120% 140% at 0% 0%,#123024 0%,#0d0d0d 55%),#0d0d0d;border-color:rgba(37,211,102,.3)}
+  .bn-renew .bn-glow{background:#4ade80}.bn-two .bn-glow{background:#a855f7}.bn-help .bn-glow{background:#25d366}
+  .bn-emoji{position:relative;z-index:1;font-size:54px;width:72px;height:72px;display:grid;place-items:center;flex:none}
+  .new-badge{display:inline-flex;margin-inline-start:6px;font-size:10px;font-weight:800;color:#000;background:#4ade80;border-radius:20px;padding:2px 8px;vertical-align:middle}
+  .tip{display:flex;gap:10px;align-items:flex-start;margin:6px 16px 8px;padding:11px 13px;border-radius:12px;background:#121212;border:1px solid #232323;font-size:12px;color:#bdbdbd;line-height:1.7}
+  .tip b{color:#fff}
+  .tip .ti{flex:none;font-size:16px}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -456,8 +466,38 @@
       </div>
       <img class="bn-logo" src="img/dz-logo.png" alt="" loading="lazy">
     </a>
+    <a class="bn bn-renew" href="https://dzd-tv.com/dzd-titan/c664530915" target="_blank" rel="noopener">
+      <div class="bn-glow"></div>
+      <div class="bn-body">
+        <span class="bn-tag">🔄 تجديد</span>
+        <div class="bn-title">جدّد اشتراكك بنفس بياناتك</div>
+        <div class="bn-sub">بدون ما تغيّر شي في التطبيق</div>
+        <span class="bn-cta">جدّد الحين ←</span>
+      </div>
+      <div class="bn-emoji">🔄</div>
+    </a>
+    <a class="bn bn-two" href="https://dzd-tv.com/dzd-pro/c813164537" target="_blank" rel="noopener">
+      <div class="bn-glow"></div>
+      <div class="bn-body">
+        <span class="bn-tag">📺 + 📱</span>
+        <div class="bn-title">اشتراك لجهازين</div>
+        <div class="bn-sub">شاشة البيت وجوالك بنفس الوقت</div>
+        <span class="bn-cta">اختر الباقة ←</span>
+      </div>
+      <div class="bn-emoji">📺</div>
+    </a>
+    <a class="bn bn-help" href="https://wa.me/966547293316?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9" target="_blank" rel="noopener">
+      <div class="bn-glow"></div>
+      <div class="bn-body">
+        <span class="bn-tag">💬 دعم</span>
+        <div class="bn-title">علقت في التفعيل؟</div>
+        <div class="bn-sub">كلمنا واتساب ونفعّل معك خطوة بخطوة</div>
+        <span class="bn-cta">كلمنا ←</span>
+      </div>
+      <div class="bn-emoji">💬</div>
+    </a>
   </div>
-  <div class="bn-dots" id="bnDots"><button aria-label="1" class="on"></button><button aria-label="2"></button><button aria-label="3"></button></div>
+  <div class="bn-dots" id="bnDots"><button aria-label="1" class="on"></button><button aria-label="2"></button><button aria-label="3"></button><button aria-label="4"></button><button aria-label="5"></button><button aria-label="6"></button></div>
 </div>
 
 <div id="autoDetectBanner" style="display:none; max-width:700px; margin:0 auto; padding:0 16px 16px;">
@@ -1872,6 +1912,26 @@
     document.querySelectorAll('.chips button').forEach(function(b){ b.onclick=function(){ qi.value=b.textContent; render(b.textContent); }; });
     setTimeout(function(){ qi.focus(); },200);
   });
+})();
+</script>
+
+<script>
+(function(){
+  /* ---- "جديد" badges: name|panel and expiry date (YYYY-MM-DD) ---- */
+  var NEW=[['windows','DZD','2026-12-27'],['windows','Stream House','2026-12-27'],['android','Stream House','2026-12-27']];
+  var today=new Date().toISOString().slice(0,10);
+  NEW.forEach(function(n){ if(today>n[2]) return; var p=document.getElementById('panel-'+n[0]); if(!p) return;
+    p.querySelectorAll('.app-row .app-name').forEach(function(el){ if(el.firstChild&&el.firstChild.textContent.trim()===n[1]&&!el.querySelector('.new-badge')){ var b=document.createElement('span'); b.className='new-badge'; b.textContent='جديد'; el.appendChild(b); } }); });
+  /* ---- tips per section ---- */
+  var TIPS={samsung:'تأكد إن الشاشة متصلة بالإنترنت، وإذا ما لقيت التطبيق في المتجر حدّث برنامج الشاشة من الإعدادات.',
+    lg:'إذا ما طلع التطبيق في LG Content Store، تأكد إن منطقة الشاشة مضبوطة على السعودية.',
+    android:'إذا طلع لك تنبيه «مصادر غير معروفة» فعّل السماح لتطبيق Downloader من الإعدادات.',
+    apple:'بعد التثبيت إذا التطبيق طلب إذن الشبكة المحلية اضغط «سماح».',
+    windows:'تطبيقات Microsoft Store تتحدث تلقائياً، فما تحتاج تنزّلها من جديد.',
+    mac:'لازم يكون الماك بشريحة Apple (M1 أو أحدث) عشان يشتغل تطبيق الآيفون.',
+    browser:'استخدم كروم أو سفاري بآخر تحديث لأفضل تجربة.'};
+  Object.keys(TIPS).forEach(function(id){ var p=document.getElementById('panel-'+id); if(!p) return; var anchor=p.querySelector('.sec-bn')||p.querySelector('.apps-panel-header'); if(!anchor) return;
+    var t=document.createElement('div'); t.className='tip'; t.innerHTML='<span class="ti">💡</span><div><b>نصيحة: </b>'+TIPS[id]+'</div>'; anchor.insertAdjacentElement('afterend',t); });
 })();
 </script>
 </body>
