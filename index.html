@@ -1057,7 +1057,7 @@
       <div class="st-wrap" id="stWrap">
         <svg viewBox="0 0 200 120" class="st-g" aria-hidden="true"><path d="M20 105 A80 80 0 0 1 180 105" class="st-bg"/><path d="M20 105 A80 80 0 0 1 180 105" class="st-arc" id="stArc"/></svg>
         <div class="st-num"><b id="stMbps">0</b><span>Mbps</span></div>
-        <div class="st-ping" id="stPing">البنق: —</div>
+        <div class="st-ping" id="stPing"></div>
         <button type="button" class="st-go" id="stGo">⚡ ابدأ الفحص</button>
         <div class="st-res" id="stRes"></div>
         <div class="st-note">الفحص يستهلك تقريباً 20–50 ميقا • النتيجة تقريبية، للأدق افحص من جنب الشاشة</div>
@@ -1983,9 +1983,9 @@
     if(!last){ var secs=(performance.now()-t0)/1000; last=bytes*8/secs/1e6; setG(last); }
     return last; }
   go.addEventListener('click',async function(){
-    go.disabled=true; go.textContent='جاري الفحص…'; res.className='st-res'; setG(0); pg.textContent='البنق: …';
+    go.disabled=true; go.textContent='جاري الفحص…'; res.className='st-res'; setG(0);
     try{
-      var p=await ping(); pg.textContent='البنق: '+(p==null?'—':p+'ms'+(p<30?' (ممتاز)':p<80?' (جيد)':' (مرتفع)'));
+      pg.textContent='';
       var m=await down();
       var o;
       if(m>=50) o=['✅ ممتاز — تكفي لأعلى جودة (4K)','#4ade80','نتك يتحمل باقة TITAN بجودة 4K بدون تقطيع.','https://dzd-tv.com/dzd-titan/c664530915','شوف باقة TITAN'];
