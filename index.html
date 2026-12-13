@@ -1730,7 +1730,7 @@
 <script>
 (function(){
   /* ===== sounds ===== */
-  var on=false;
+  var on=true;
   var ctx=null;
   function tick(kind){ if(!on) return; try{
       ctx=ctx||new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==='suspended') ctx.resume();
