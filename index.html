@@ -263,13 +263,12 @@
   .device-btn .dev-icon{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
   .device-btn.active .dev-icon{transform:translateY(-3px) scale(1.06);box-shadow:0 8px 22px rgba(255,255,255,.12),0 0 0 2px rgba(255,255,255,.18)}
   .device-btn.active::after{content:"✓";position:absolute;top:8px;left:8px;width:18px;height:18px;border-radius:50%;background:#fff;color:#000;font-size:11px;font-weight:900;display:grid;place-items:center;animation:pop .35s cubic-bezier(.34,1.56,.64,1)}
-  .device-btn.bounce .dev-icon{animation:iconBounce .55s cubic-bezier(.34,1.56,.64,1)}
-  @keyframes iconBounce{0%{transform:scale(1)}30%{transform:scale(.82) rotate(-6deg)}60%{transform:scale(1.14) rotate(4deg)}100%{transform:translateY(-3px) scale(1.06)}}
+  .device-btn.bounce .dev-icon{animation:glowRing .7s ease-out}
+  @keyframes glowRing{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
   .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.22);transform:scale(0);animation:ripple .6s ease-out forwards;pointer-events:none}
   @keyframes ripple{to{transform:scale(4);opacity:0}}
   .app-logo{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
-  .app-logo.spin{animation:logoPop .6s cubic-bezier(.34,1.56,.64,1)}
-  @keyframes logoPop{0%{transform:scale(1)}35%{transform:scale(.85) rotate(-8deg)}70%{transform:scale(1.12) rotate(6deg)}100%{transform:scale(1)}}
+  .app-logo.spin{animation:glowRing .7s ease-out}
 
   /* remote / focus */
   body.kbd .device-btn:focus,body.kbd a:focus,body.kbd button:focus,body.kbd .steps-box li:focus{outline:3px solid #fff;outline-offset:3px;border-radius:14px;transform:scale(1.04);box-shadow:0 0 0 7px rgba(255,255,255,.15);z-index:5;position:relative}
@@ -1674,7 +1673,7 @@
     sp.style.cssText='width:'+d+'px;height:'+d+'px;left:'+x+'px;top:'+y+'px'; el.appendChild(sp); setTimeout(function(){sp.remove()},650); }
   document.addEventListener('click',function(e){
     var db=e.target.closest('.device-btn');
-    if(db){ ripple(db,e); db.classList.remove('bounce'); void db.offsetWidth; db.classList.add('bounce'); setTimeout(function(){db.classList.remove('bounce')},600); try{navigator.vibrate&&navigator.vibrate(10)}catch(x){} }
+    if(db){ ripple(db,e); db.classList.remove('bounce'); void db.offsetWidth; db.classList.add('bounce'); setTimeout(function(){db.classList.remove('bounce')},750); try{navigator.vibrate&&navigator.vibrate(10)}catch(x){} }
     var lg=e.target.closest('.app-logo');
     if(lg){ lg.classList.remove('spin'); void lg.offsetWidth; lg.classList.add('spin'); }
   });
