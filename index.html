@@ -335,7 +335,7 @@
   <div style="font-size:20px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#fff,#C0C0C0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;direction:ltr;">DZD FLIX</div>
 </div>
 
-<div class="hero"><div class="hero-fx" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="hero">
   <h1>التطبيقات وطريقة التفعيل</h1>
   <p>👌 اختر جهازك لعرض التطبيقات المناسبة له</p>
   <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; flex-wrap:wrap;">
@@ -1548,7 +1548,7 @@
   var NEWS={id:'n1',tag:'جديد',text:'تطبيق DZD صار متاح على Microsoft Store',href:'#windows'};
   var dismissed=false; try{dismissed=localStorage.getItem('dzd_news')===NEWS.id}catch(e){}
   var hero=document.querySelector('.hero');
-  if(hero&&!dismissed){ var nb=document.createElement('div'); nb.className='news-bar';
+  if(false&&hero&&!dismissed){ var nb=document.createElement('div'); nb.className='news-bar';
     nb.innerHTML='<b>'+NEWS.tag+'</b><a href="'+NEWS.href+'">'+NEWS.text+' ←</a><button aria-label="إخفاء">×</button>';
     nb.querySelector('a').addEventListener('click',function(e){ e.preventDefault(); openDev(NEWS.href.slice(1)); });
     nb.querySelector('button').addEventListener('click',function(){ nb.remove(); try{localStorage.setItem('dzd_news',NEWS.id)}catch(e){} });
