@@ -148,7 +148,7 @@
   .app-row.recommended{background:linear-gradient(90deg,rgba(201,164,76,.07),transparent 70%)}
   .steps-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 32px);margin:2px 16px 12px;background:#161616;border:1.5px solid #2a2a2a;border-radius:14px;color:#fff;font:inherit;font-size:14px;font-weight:700;padding:12px 16px;cursor:pointer;transition:transform .15s}
   .steps-toggle:active{transform:scale(.98)}
-  .steps-toggle .chev{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#000;font-size:18px;font-weight:900;line-height:1;transition:transform .3s;animation:nudge 1.8s ease-in-out infinite}
+  .steps-toggle .chev{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#000;font-size:18px;font-weight:900;line-height:1;transition:transform .3s;animation:nudge 1.8s ease-in-out 3}
   @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
   .steps-toggle[aria-expanded=true] .chev{transform:rotate(180deg);animation:none}
   .steps-box{max-height:0;overflow:hidden;transition:max-height .3s ease;background:#0d0d0d}
@@ -166,7 +166,7 @@
   .apps-panel.visible .app-row{animation:rowIn .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
   @keyframes rowIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   .app-row.recommended{position:relative;padding:18px 20px;background:linear-gradient(90deg,rgba(201,164,76,.10),rgba(201,164,76,.02) 75%)}
-  .app-row.recommended::after{content:"";position:absolute;inset:6px 8px;border-radius:14px;border:1px solid rgba(201,164,76,.5);pointer-events:none;animation:recGlow 2.6s ease-in-out infinite}
+  .app-row.recommended::after{content:"";position:absolute;inset:6px 8px;border-radius:14px;border:1px solid rgba(201,164,76,.5);pointer-events:none;box-shadow:0 0 18px rgba(201,164,76,.18)}
   @keyframes recGlow{0%,100%{box-shadow:0 0 0 rgba(201,164,76,0)}50%{box-shadow:0 0 22px rgba(201,164,76,.3)}}
   .app-row.recommended{flex-wrap:wrap;row-gap:12px}
   .app-row.recommended .app-info{flex:1 1 100%}
@@ -283,7 +283,9 @@
   .welcome .go{background:#fff;color:#000;border:0;border-radius:12px;font:inherit;font-size:12px;font-weight:800;padding:9px 12px;cursor:pointer;white-space:nowrap}
   .welcome .x{background:none;border:0;color:#666;font-size:20px;cursor:pointer;padding:0 4px}
   /* sound toggle */
-  .snd{position:fixed;bottom:24px;right:20px;z-index:300;width:42px;height:42px;border-radius:50%;background:#161616;border:1px solid #2e2e2e;color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+  .snd{width:34px;height:34px;border-radius:50%;background:#161616;border:1px solid #2a2a2a;color:#fff;font-size:15px;cursor:pointer;display:grid;place-items:center;margin-inline-start:auto;margin-inline-end:10px}
+  .qa-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .qa-row .quiz-open{margin:0;flex-direction:column;gap:2px;padding:11px 8px;font-size:13px}
 
   /* ===== 2026 pack ===== */
   ::view-transition-old(root){animation:vtOut .22s ease both}
@@ -291,8 +293,7 @@
   @keyframes vtOut{to{opacity:0;transform:scale(.985)}}
   @keyframes vtIn{from{opacity:0;transform:translateY(10px) scale(1.01)}}
   .header{background:rgba(13,13,13,.62)!important;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.08)!important}
-  #miniNav{background:rgba(13,13,13,.55)!important;backdrop-filter:blur(18px) saturate(160%)!important;-webkit-backdrop-filter:blur(18px) saturate(160%)!important}
-  .snd,#backToTopBtn,.ask-fab{background:rgba(30,30,30,.55)!important;backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.45)!important;color:#fff!important}
+  #backToTopBtn{background:rgba(24,24,24,.92)!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important}
   #scrollBar{position:fixed;top:0;right:0;height:2px;width:0;z-index:600;background:linear-gradient(270deg,#fff,#9a9a9a);pointer-events:none}
   .rv{opacity:0;transform:translateY(18px) scale(.98);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
   .rv.in{opacity:1;transform:none}
@@ -1742,7 +1743,7 @@
   window.dzSound=tick;
   var sb=document.createElement('button'); sb.className='snd'; sb.type='button';
   function lbl(){ sb.textContent=on?'🔊':'🔇'; sb.setAttribute('aria-label',on?'إيقاف الأصوات':'تشغيل الأصوات'); }
-  lbl(); document.body.appendChild(sb);
+  lbl(); var hd=document.querySelector('.header'); if(hd) hd.insertBefore(sb,hd.children[1]||null); else document.body.appendChild(sb);
   sb.addEventListener('click',function(e){ e.stopPropagation(); on=!on; try{localStorage.setItem('dzd_sound',on?'on':'off')}catch(x){} lbl(); if(on) tick('ok'); });
   document.addEventListener('click',function(e){
     if(e.target.closest('.snd')) return;
@@ -1800,7 +1801,7 @@
   document.addEventListener('click',function(e){ var li=e.target.closest('.steps-box li'); if(li){ setTimeout(function(){ if(li.classList.contains('done')) dzIsland('خطوة '+([].indexOf.call(li.parentNode.children,li)+1)+' تمت'); },0); } });
 
   /* ---- view transitions on device switch ---- */
-  if(document.startViewTransition && !RM && typeof window.selectDevice==='function'){
+  if(false){
     var orig=window.selectDevice;
     window.selectDevice=function(id,e){ var fe={currentTarget:e&&e.currentTarget,target:e&&e.target,preventDefault:function(){},stopPropagation:function(){}};
       try{ document.startViewTransition(function(){ orig(id,fe); }); }catch(x){ orig(id,fe); } };
@@ -1810,19 +1811,19 @@
   var bar=document.getElementById('scrollBar');
   function sp(){ var h=document.documentElement.scrollHeight-innerHeight; bar.style.width=(h>0?scrollY/h*100:0)+'%'; }
   addEventListener('scroll',sp,{passive:true}); sp();
-  if('IntersectionObserver' in window && !RM){
+  if(false){
     var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); },{rootMargin:'0px 0px -8% 0px'});
     document.querySelectorAll('.device-btn,.faq-item,.quiz-open,.bn-wrap').forEach(function(el,i){ el.classList.add('rv'); el.style.transitionDelay=((i%3)*60)+'ms'; io.observe(el); });
   }
 
   /* ---- 3D tilt on featured cards ---- */
-  if(!RM) document.querySelectorAll('.app-row.recommended').forEach(function(c){ c.classList.add('tilt');
+  if(false) document.querySelectorAll('.app-row.recommended').forEach(function(c){ c.classList.add('tilt');
     c.addEventListener('pointermove',function(e){ var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
       c.style.transform='perspective(700px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg)'; });
     ['pointerleave','pointerup','pointercancel'].forEach(function(ev){ c.addEventListener(ev,function(){ c.style.transform=''; }); }); });
 
   /* ---- shimmer skeleton for images ---- */
-  document.querySelectorAll('.app-logo img,.dev-icon img').forEach(function(im){ if(im.complete&&im.naturalWidth) return; var p=im.parentElement; p.classList.add('sk');
+  [].forEach.call([],function(im){ if(im.complete&&im.naturalWidth) return; var p=im.parentElement; p.classList.add('sk');
     function done(){ p.classList.remove('sk'); } im.addEventListener('load',done); im.addEventListener('error',done); });
 
   /* ---- swipe between sections ---- */
@@ -1844,8 +1845,8 @@
   function render(q){ var box=document.getElementById('askAns'); if(!box) return; var r=search(q);
     var wa='<a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، عندي مشكلة: '+q)+'">💬 ما لقيت الحل؟ كلمنا واتساب</a>';
     box.innerHTML=(r.length?r.map(function(x){return '<div class="a"><b>'+x.k.q+'</b>'+x.k.a+'</div>'}).join(''):'<div class="a">ما لقيت جواب جاهز لسؤالك 🤔</div>')+wa; }
-  var fab=document.createElement('button'); fab.type='button'; fab.className='ask-fab'; fab.innerHTML='💬 اسأل DZD';
-  document.body.appendChild(fab);
+  var fab=document.createElement('button'); fab.type='button'; fab.className='quiz-open ask-inline'; fab.innerHTML='<span>💬</span> اسأل DZD <small>اكتب مشكلتك</small>';
+  var qo=document.querySelector('.quiz-open'); if(qo){ var row=document.createElement('div'); row.className='qa-row'; qo.parentNode.insertBefore(row,qo); row.appendChild(qo); row.appendChild(fab); } else document.body.appendChild(fab);
   fab.addEventListener('click',function(){
     dzModal.open('<h3>اسأل DZD 💬</h3><div class="qn">اكتب مشكلتك ونطلع لك الحل</div><form class="ask-in" id="askF"><input id="askQ" placeholder="مثلاً: التطبيق يقول الخادم غلط" autocomplete="off"><button>ابحث</button></form><div class="chips">'+['بيانات الدخول غلط','الخادم ما يقبل','الصورة تقطع','الاشتراك منتهي','نقل لجهاز ثاني'].map(function(c){return '<button type="button">'+c+'</button>'}).join('')+'</div><div class="ans" id="askAns"></div>');
     var f=document.getElementById('askF'), qi=document.getElementById('askQ');
