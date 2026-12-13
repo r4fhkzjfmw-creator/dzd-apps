@@ -1730,7 +1730,7 @@
 <script>
 (function(){
   /* ===== sounds ===== */
-  var on=true; try{ on=localStorage.getItem('dzd_sound')!=='off'; }catch(e){}
+  var on=false;
   var ctx=null;
   function tick(kind){ if(!on) return; try{
       ctx=ctx||new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==='suspended') ctx.resume();
@@ -1743,7 +1743,7 @@
   window.dzSound=tick;
   var sb=document.createElement('button'); sb.className='snd'; sb.type='button';
   function lbl(){ sb.textContent=on?'🔊':'🔇'; sb.setAttribute('aria-label',on?'إيقاف الأصوات':'تشغيل الأصوات'); }
-  lbl(); var hd=document.querySelector('.header'); if(hd) hd.insertBefore(sb,hd.children[1]||null); else document.body.appendChild(sb);
+  lbl();
   sb.addEventListener('click',function(e){ e.stopPropagation(); on=!on; try{localStorage.setItem('dzd_sound',on?'on':'off')}catch(x){} lbl(); if(on) tick('ok'); });
   document.addEventListener('click',function(e){
     if(e.target.closest('.snd')) return;
