@@ -341,6 +341,21 @@
   .tip{display:flex;gap:10px;align-items:flex-start;margin:6px 16px 8px;padding:11px 13px;border-radius:12px;background:#121212;border:1px solid #232323;font-size:12px;color:#bdbdbd;line-height:1.7}
   .tip b{color:#fff}
   .tip .ti{flex:none;font-size:16px}
+
+  .st-wrap{text-align:center;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #222}
+  .st-g{width:200px;height:120px;display:block;margin:0 auto -34px}
+  .st-g path{fill:none;stroke-width:12;stroke-linecap:round}
+  .st-bg{stroke:#222}.st-arc{stroke:url(#none);stroke:#fff;stroke-dasharray:252;stroke-dashoffset:252;transition:stroke-dashoffset .3s ease,stroke .3s}
+  .st-num b{font-size:34px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+  .st-num span{font-size:12px;color:#777;margin-inline-start:4px}
+  .st-ping{font-size:11px;color:#888;margin:2px 0 10px}
+  .st-go{background:#fff;color:#000;border:0;border-radius:12px;font:inherit;font-size:14px;font-weight:800;padding:11px 26px;cursor:pointer}
+  .st-go:disabled{opacity:.6}
+  .st-res{display:none;margin-top:12px;padding:12px;border-radius:12px;font-size:13px;line-height:1.8;color:#ddd;background:#161616;border:1px solid #2a2a2a}
+  .st-res.show{display:block;animation:pop .4s cubic-bezier(.34,1.56,.64,1)}
+  .st-res b{display:block;font-size:15px;margin-bottom:2px}
+  .st-res a{display:inline-block;margin-top:8px;background:#fff;color:#000;border-radius:20px;padding:6px 14px;font-weight:800;text-decoration:none;font-size:12px}
+  .st-note{font-size:10px;color:#555;margin-top:10px}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -1039,6 +1054,14 @@
   <div id="speedBannerContent" style="max-height:0;overflow:hidden;transition:max-height 0.3s ease;margin-bottom:12px;">
     <div style="background:#111;border:1px solid #222;border-radius:16px;padding:18px 16px;">
 
+      <div class="st-wrap" id="stWrap">
+        <svg viewBox="0 0 200 120" class="st-g" aria-hidden="true"><path d="M20 105 A80 80 0 0 1 180 105" class="st-bg"/><path d="M20 105 A80 80 0 0 1 180 105" class="st-arc" id="stArc"/></svg>
+        <div class="st-num"><b id="stMbps">0</b><span>Mbps</span></div>
+        <div class="st-ping" id="stPing">البنق: —</div>
+        <button type="button" class="st-go" id="stGo">⚡ ابدأ الفحص</button>
+        <div class="st-res" id="stRes"></div>
+        <div class="st-note">الفحص يستهلك تقريباً 20–50 ميقا • النتيجة تقريبية، للأدق افحص من جنب الشاشة</div>
+      </div>
       <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:12px;text-align:center;">ماذا تحتاج للمشاهدة بدون تقطيع؟</div>
 
       <div style="display:flex;align-items:center;justify-content:space-between;background:#1a1a1a;border-radius:10px;padding:11px 12px;margin-bottom:6px;">
@@ -1932,6 +1955,41 @@
     browser:'استخدم كروم أو سفاري بآخر تحديث لأفضل تجربة.'};
   Object.keys(TIPS).forEach(function(id){ var p=document.getElementById('panel-'+id); if(!p) return; var anchor=p.querySelector('.sec-bn')||p.querySelector('.apps-panel-header'); if(!anchor) return;
     var t=document.createElement('div'); t.className='tip'; t.innerHTML='<span class="ti">💡</span><div><b>نصيحة: </b>'+TIPS[id]+'</div>'; anchor.insertAdjacentElement('afterend',t); });
+})();
+</script>
+
+<script>
+(function(){
+  var go=document.getElementById('stGo'); if(!go) return;
+  var arc=document.getElementById('stArc'), num=document.getElementById('stMbps'), pg=document.getElementById('stPing'), res=document.getElementById('stRes');
+  var URL='https://speed.cloudflare.com/__down?bytes=';
+  function setG(m){ var f=Math.min(m/100,1); arc.style.strokeDashoffset=(252*(1-f)).toFixed(1); arc.style.stroke=m>=50?'#4ade80':m>=40?'#a3e635':m>=30?'#facc15':'#f87171'; num.textContent=m<10?m.toFixed(1):Math.round(m); }
+  async function ping(){ var t=[]; for(var i=0;i<5;i++){ var a=performance.now(); try{ await fetch(URL+'0&r='+Math.random(),{cache:'no-store'}); t.push(performance.now()-a); }catch(e){} } t.sort(function(a,b){return a-b}); return t.length?Math.round(t[Math.floor(t.length/2)]):null; }
+  async function down(){ var DUR=8000, ctl=new AbortController(), bytes=0, t0=performance.now(), warm=0, warmT=0, last=0;
+    var tick=setInterval(function(){ var dt=performance.now()-t0; if(dt>1000&&!warmT){ warm=bytes; warmT=performance.now(); }
+      if(warmT){ var m=((bytes-warm)*8)/((performance.now()-warmT)/1000)/1e6; if(isFinite(m)&&m>0){ last=m; setG(m); } } },200);
+    async function one(){ while(performance.now()-t0<DUR){ var r=await fetch(URL+'25000000&r='+Math.random(),{cache:'no-store',signal:ctl.signal}); var rd=r.body.getReader();
+        while(true){ var x=await rd.read(); if(x.done) break; bytes+=x.value.length; if(performance.now()-t0>DUR){ try{rd.cancel()}catch(e){} break; } } } }
+    try{ await Promise.race([Promise.all([one(),one(),one(),one()]),new Promise(function(r){setTimeout(r,DUR+500)})]); }catch(e){}
+    try{ctl.abort()}catch(e){} clearInterval(tick);
+    if(!last){ var secs=(performance.now()-t0)/1000; last=bytes*8/secs/1e6; setG(last); }
+    return last; }
+  go.addEventListener('click',async function(){
+    go.disabled=true; go.textContent='جاري الفحص…'; res.className='st-res'; setG(0); pg.textContent='البنق: …';
+    try{
+      var p=await ping(); pg.textContent='البنق: '+(p==null?'—':p+'ms'+(p<20?' (ممتاز)':p<50?' (جيد)':' (مرتفع)'));
+      var m=await down();
+      var o;
+      if(m>=50) o=['✅ ممتاز — تكفي لأعلى جودة (4K)','#4ade80','نتك يتحمل باقة TITAN بجودة 4K بدون تقطيع.','https://dzd-tv.com/dzd-titan/c664530915','شوف باقة TITAN'];
+      else if(m>=40) o=['✅ جيد — تكفي لجودة HD / FHD','#a3e635','نتك مناسب لباقة PRO بجودة FHD.','https://dzd-tv.com/dzd-pro/c813164537','شوف باقة PRO'];
+      else if(m>=30) o=['⚠️ متوسط — تكفي لجودة SD','#facc15','قرّب الجهاز من الراوتر أو استخدم سلك إنترنت عشان تتحسن الجودة.',null];
+      else o=['❌ ضعيف — متوقع يصير تقطيع','#f87171','جرّب تقرّب الجهاز من الراوتر، أو تفصل الأجهزة الثانية عن النت، أو استخدم سلك.',null];
+      res.innerHTML='<b style="color:'+o[1]+'">'+o[0]+'</b>'+o[2]+(o[3]?'<br><a href="'+o[3]+'" target="_blank" rel="noopener">'+o[4]+' ←</a>':'');
+      res.className='st-res show';
+      var sc=document.getElementById('speedBannerContent'); if(sc&&sc.style.maxHeight&&sc.style.maxHeight!=='0px') sc.style.maxHeight=sc.scrollHeight+60+'px';
+    }catch(e){ res.innerHTML='<b>تعذّر الفحص</b>تأكد من اتصالك بالنت وجرّب مرة ثانية، أو استخدم speedtest.net تحت.'; res.className='st-res show'; }
+    go.disabled=false; go.textContent='🔁 أعد الفحص';
+  });
 })();
 </script>
 </body>
