@@ -602,6 +602,10 @@
         <div class="app-text">
           <div class="app-name">0Player</div>
           <div class="app-store">متاح على Samsung Smart Hub</div>
+          <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">🔑 كود التفعيل: 61496782</span>
+            <button onclick="navigator.clipboard.writeText('61496782');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
+          </div>
           <div style="margin-top:4px;font-size:10px;color:#4ade80;background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.3);border-radius:6px;padding:2px 7px;display:inline-block;">✓ تطبيق مجاني</div>
         </div>
       </div>
@@ -880,6 +884,10 @@
         <div class="app-text">
           <div class="app-name">0Player</div>
           <div class="app-store">متاح على LG Content Store</div>
+          <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">🔑 كود التفعيل: 61496782</span>
+            <button onclick="navigator.clipboard.writeText('61496782');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
+          </div>
           <div style="margin-top:4px;font-size:10px;color:#4ade80;background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.3);border-radius:6px;padding:2px 7px;display:inline-block;">✓ تطبيق مجاني</div>
         </div>
       </div>
@@ -1494,12 +1502,15 @@
   var names={samsung:'شاشة Samsung',lg:'شاشة LG',android:'جهاز أندرويد',apple:'آيفون / آيباد',windows:'كمبيوتر ويندوز',mac:'جهاز ماك',browser:'المتصفح'};
   var recommended={samsung:'0Player',lg:'0Player',android:'Downloader|4999084',apple:'VAR Player',windows:'DZD',mac:'VAR Player'};
   var login=['افتح التطبيق واكتب كود الخادم 1177 (تقدر تنسخه من الزر الأصفر)','أدخل اسم المستخدم وكلمة المرور من رسالة اشتراكك','اضغط دخول واستمتع بالمشاهدة'];
+  var ZP=['حمّل تطبيق 0Player من متجر الشاشة وافتحه','اضغط على الأيقونة اللي يمين الجرس','اضغط على Portal code','أول خانة: اكتب أي اسم','ثاني خانة: كود التفعيل 61496782','ثالث خانة: اسم المستخدم من رسالة اشتراكك','رابع خانة: كلمة المرور من رسالة اشتراكك','اضغط Save','ارجع للخلف واضغط «إعادة تحميل» واستمتع 🎉'];
   var steps={
     'android|NEXT+':['حمّل التطبيق من Google Play'].concat(login),
     'android|Stream House':['حمّل التطبيق من الزر'].concat(login),
     'windows|NEXT+':['حمّل التطبيق من Microsoft Store'].concat(login),
     'windows|Stream House':['حمّل التطبيق من Microsoft Store'].concat(login),
     'windows|DZD':['حمّل التطبيق من Microsoft Store وثبّته','افتح التطبيق وسجّل دخول ببيانات اشتراكك'],
+    'samsung|0Player':ZP,
+    'lg|0Player':ZP,
     'browser|المتصفح':['اضغط «افتح الرابط» من أي متصفح','سجّل دخول ببيانات اشتراكك']
   };
   function dlSteps(code){ return ['حمّل تطبيق Downloader وافتحه','اكتب الكود '+code+' في خانة الرابط واضغط Go','ثبّت التطبيق اللي ينزل وافتحه','سجّل دخول ببيانات اشتراكك']; }
