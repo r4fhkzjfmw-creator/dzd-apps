@@ -298,6 +298,7 @@
   .welcome .go{background:#fff;color:#000;border:0;border-radius:12px;font:inherit;font-size:12px;font-weight:800;padding:9px 12px;cursor:pointer;white-space:nowrap}
   .welcome .x{background:none;border:0;color:#666;font-size:20px;cursor:pointer;padding:0 4px}
   /* sound toggle */
+  .lang-btn{margin-inline-start:auto;margin-inline-end:10px;height:32px;padding:0 12px;border-radius:16px;background:#161616;border:1px solid #2a2a2a;color:#fff;font:inherit;font-size:12px;font-weight:800;letter-spacing:.5px;display:inline-flex;align-items:center;text-decoration:none;direction:ltr}
   .snd{width:34px;height:34px;border-radius:50%;background:#161616;border:1px solid #2a2a2a;color:#fff;font-size:15px;cursor:pointer;display:grid;place-items:center;margin-inline-start:auto;margin-inline-end:10px}
   .qa-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
   .qa-row .quiz-open{margin:0;flex-direction:column;gap:2px;padding:11px 8px;font-size:13px}
@@ -2006,6 +2007,17 @@
     }catch(e){ res.innerHTML='<b>تعذّر الفحص</b>تأكد من اتصالك بالنت وجرّب مرة ثانية، أو استخدم speedtest.net تحت.'; res.className='st-res show'; }
     go.disabled=false; go.textContent='🔁 أعد الفحص';
   });
+})();
+</script>
+
+<script>
+(function(){
+  var hd=document.querySelector('.header'); if(!hd) return;
+  var onProxy=/translate\.goog$/.test(location.hostname);
+  var a=document.createElement('a'); a.className='lang-btn';
+  if(onProxy){ a.textContent='عربي'; a.href='https://apps.dzd-tv.com/'+location.hash; }
+  else { a.textContent='EN'; a.href='#'; a.addEventListener('click',function(e){ e.preventDefault(); location.href='https://apps-dzd--tv-com.translate.goog/'+location.search.replace(/^\?/,'?')+(location.search?'&':'?')+'_x_tr_sl=ar&_x_tr_tl=en&_x_tr_hl=en'+location.hash; }); }
+  hd.insertBefore(a,hd.children[1]||null);
 })();
 </script>
 </body>
