@@ -376,6 +376,11 @@
       <div class="dev-name">LG TV</div>
       <div class="dev-sub" style="min-height:28px;">تلفزيونات ال جي</div>
     </div>
+    <div class="device-btn" onclick="selectDevice('browser', event)">
+      <div class="dev-icon" style="background:#1e1e1e;overflow:hidden;font-size:26px;">🌐</div>
+      <div class="dev-name">المتصفح</div>
+      <div class="dev-sub" style="min-height:28px;">شاهد من المتصفح مباشرة</div>
+    </div>
   </div>
 
   <!-- ===== Samsung ===== -->
@@ -403,21 +408,6 @@
       </div>
     </div>
 
-    <div class="app-row">
-      <div class="app-info">
-        <div class="app-logo">
-          <img src="https://i.ibb.co/kgkdVtW1/IMG-9225.webp" alt="ibo" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,#1a237e,#283593);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;\'>ibo</div>'">
-        </div>
-        <div class="app-text">
-          <div class="app-name">ibo Player</div>
-          <div class="app-store">متاح على Samsung Smart Hub</div>
-        </div>
-      </div>
-      <div class="app-actions">
-        <div style="width:100%;box-sizing:border-box;font-size:11px;color:#ff6b6b;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);border-radius:9px;padding:7px 12px;text-align:center;margin-bottom:5px;white-space:nowrap;">⚠ يتوجب الاشتراك</div>
-        <a href="https://dzd-tv.com/https:--dzd-tv.com-brxynrx/p1135259381" target="_blank" class="app-btn" style="background:rgba(255,215,0,0.1);border-color:rgba(255,215,0,0.3);color:#FFD700;">اشترك الآن</a>
-      </div>
-    </div>
 
   </div>
 
@@ -469,20 +459,23 @@
       </div>
     </div>
 
-    <!-- CASTORA -->
+    <!-- Home -->
     <div class="app-row">
       <div class="app-info">
         <div class="app-logo">
-          <img src="https://i.ibb.co/BVHnxcbz/IMG-9221.jpg" alt="CASTORA" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,#7c3aed,#4c1d95);display:flex;align-items:center;justify-content:center;font-size:20px;\'>🎬</div>'">
+          <img src="https://i.ibb.co/4GNfShY/IMG-9031.webp" alt="Home" loading="lazy">
         </div>
         <div class="app-text">
-          <div class="app-name">CASTORA</div>
-          <div class="app-store">متاح على Google Play</div>
+          <div class="app-name">Home</div>
+          <div class="app-store">يُحمّل عن طريق تطبيق Downloader</div>
+          <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">📥 كود التحميل: 444089</span>
+            <button onclick="navigator.clipboard.writeText('444089');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
+          </div>
         </div>
       </div>
       <div class="app-actions">
-        <a href="https://play.google.com/store/apps/details?id=com.codemaster.castora" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
-        <a href="#" class="app-btn video-btn" onclick="playVideo('https://res.cloudinary.com/l82er8t6/video/upload/v1784718963/IMG_9233_k84i9r_mt4nci.mov');return false;">▶ شاهد طريقة التفعيل</a>
+        <a href="https://play.google.com/store/apps/details/Downloader_by_AFTVnews?id=com.esaba.downloader&hl=ar" target="_blank" class="app-btn">⬇ تحميل Downloader</a>
       </div>
     </div>
 
@@ -543,6 +536,22 @@
     <div class="apps-panel-header">
       <div class="apps-panel-title">
         <img src="https://i.ibb.co/V0h7qm2V/IMG-9241.jpg" style="width:24px;height:24px;object-fit:cover;border-radius:6px;" loading="lazy"> تطبيقات Windows <span style="background:rgba(74,222,128,0.15);color:#4ade80;border:1px solid rgba(74,222,128,0.3);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:600;">Windows</span>
+      </div>
+    </div>
+
+    <!-- DZD (Microsoft Store) -->
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="img/dz-logo.png" alt="DZD" loading="lazy">
+        </div>
+        <div class="app-text">
+          <div class="app-name">DZD</div>
+          <div class="app-store">متاح على Microsoft Store</div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <a href="https://apps.microsoft.com/detail/9P9BNLFGW7WZ" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
       </div>
     </div>
 
@@ -665,19 +674,27 @@
       </div>
     </div>
 
+
+  </div>
+
+  <!-- ===== Browser ===== -->
+  <div class="apps-panel" id="panel-browser">
+    <div class="apps-panel-header">
+      <div class="apps-panel-title">
+        <span style="font-size:20px;">🌐</span> المشاهدة من المتصفح <span style="background:rgba(192,192,192,0.15);color:#c0c0c0;border:1px solid rgba(192,192,192,0.3);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:600;">Browser</span>
+      </div>
+    </div>
+
     <div class="app-row">
       <div class="app-info">
-        <div class="app-logo">
-          <img src="https://i.ibb.co/kgkdVtW1/IMG-9225.webp" alt="ibo" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,#1a237e,#283593);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;\'>ibo</div>'">
-        </div>
+        <div class="app-logo" style="background:#1e1e1e;display:flex;align-items:center;justify-content:center;font-size:26px;">🌐</div>
         <div class="app-text">
-          <div class="app-name">ibo Player</div>
-          <div class="app-store">متاح على LG Content Store</div>
+          <div class="app-name">المتصفح</div>
+          <div class="app-store">بدون تحميل تطبيق، يشتغل من أي جهاز</div>
         </div>
       </div>
       <div class="app-actions">
-        <div style="width:100%;box-sizing:border-box;font-size:11px;color:#ff6b6b;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);border-radius:9px;padding:7px 12px;text-align:center;margin-bottom:5px;white-space:nowrap;">⚠ يتوجب الاشتراك</div>
-        <a href="https://dzd-tv.com/https:--dzd-tv.com-brxynrx/p1135259381" target="_blank" class="app-btn" style="background:rgba(255,215,0,0.1);border-color:rgba(255,215,0,0.3);color:#FFD700;">اشترك الآن</a>
+        <a href="http://ibo8888.space" target="_blank" class="app-btn">🌐 افتح الرابط</a>
       </div>
     </div>
 
@@ -894,7 +911,8 @@
     android: 'قسم Android',
     apple: 'قسم Apple',
     windows: 'قسم Windows',
-    mac: 'قسم Mac'
+    mac: 'قسم Mac',
+    browser: 'قسم المتصفح'
   };
 
   function wizardShow(stepId) {
