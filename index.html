@@ -1964,9 +1964,15 @@
   var arc=document.getElementById('stArc'), num=document.getElementById('stMbps'), pg=document.getElementById('stPing'), res=document.getElementById('stRes');
   var URL='https://speed.cloudflare.com/__down?bytes=';
   function setG(m){ var f=Math.min(m/100,1); arc.style.strokeDashoffset=(252*(1-f)).toFixed(1); arc.style.stroke=m>=50?'#4ade80':m>=40?'#a3e635':m>=30?'#facc15':'#f87171'; num.textContent=m<10?m.toFixed(1):Math.round(m); }
-  async function ping(){ var t=[]; for(var i=0;i<7;i++){ var a=performance.now(); try{ var r=await fetch(URL+'0&r='+Math.random(),{cache:'no-store'}); await r.arrayBuffer(); var d=performance.now()-a;
-      var st=r.headers.get('server-timing')||''; var m=st.match(/dur=([\d.]+)/); if(m) d-=parseFloat(m[1]); if(i>0) t.push(Math.max(d,1)); }catch(e){} }
-    t.sort(function(a,b){return a-b}); return t.length?Math.round(t[0]):null; }
+  async function ping(){ var t=[], raw=[];
+    for(var i=0;i<10;i++){ var u=URL+'0&p='+Math.random(), a=performance.now();
+      try{ var r=await fetch(u,{cache:'no-store'}); await r.arrayBuffer(); var whole=performance.now()-a;
+        var srv=0, st=r.headers.get('server-timing')||'', m=st.match(/dur=([\d.]+)/); if(m) srv=parseFloat(m[1]);
+        var e=performance.getEntriesByName(u).pop();
+        if(e&&e.responseStart>0&&e.requestStart>0) t.push(Math.max(e.responseStart-e.requestStart-srv,1));
+        else raw.push(Math.max(whole-srv,1));
+      }catch(x){} }
+    var arr=(t.length?t:raw).slice(1); arr.sort(function(a,b){return a-b}); return arr.length?Math.round(arr[0]):null; }
   async function down(){ var DUR=8000, ctl=new AbortController(), bytes=0, t0=performance.now(), warm=0, warmT=0, last=0;
     var tick=setInterval(function(){ var dt=performance.now()-t0; if(dt>1000&&!warmT){ warm=bytes; warmT=performance.now(); }
       if(warmT){ var m=((bytes-warm)*8)/((performance.now()-warmT)/1000)/1e6; if(isFinite(m)&&m>0){ last=m; setG(m); } } },200);
@@ -1979,7 +1985,7 @@
   go.addEventListener('click',async function(){
     go.disabled=true; go.textContent='جاري الفحص…'; res.className='st-res'; setG(0); pg.textContent='البنق: …';
     try{
-      var p=await ping(); pg.textContent='البنق: '+(p==null?'—':p+'ms'+(p<60?' (ممتاز)':p<150?' (جيد)':' (مرتفع)'));
+      var p=await ping(); pg.textContent='البنق: '+(p==null?'—':p+'ms'+(p<30?' (ممتاز)':p<80?' (جيد)':' (مرتفع)'));
       var m=await down();
       var o;
       if(m>=50) o=['✅ ممتاز — تكفي لأعلى جودة (4K)','#4ade80','نتك يتحمل باقة TITAN بجودة 4K بدون تقطيع.','https://dzd-tv.com/dzd-titan/c664530915','شوف باقة TITAN'];
