@@ -159,6 +159,36 @@
   .pf-help{grid-column:1/-1;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.35);color:#4ade80}
   .pf-titan{background:linear-gradient(135deg,#2a2210,#111);border:1px solid rgba(138,113,66,.55);color:#e7c983}
   .pf-pro{background:#161616;border:1px solid #333;color:#ddd}
+
+  /* steps progress + featured + stagger */
+  .apps-panel.visible .app-row{animation:rowIn .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
+  @keyframes rowIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .app-row.recommended{position:relative;padding:18px 20px;background:linear-gradient(90deg,rgba(201,164,76,.10),rgba(201,164,76,.02) 75%)}
+  .app-row.recommended::after{content:"";position:absolute;inset:6px 8px;border-radius:14px;border:1px solid rgba(201,164,76,.5);pointer-events:none;animation:recGlow 2.6s ease-in-out infinite}
+  @keyframes recGlow{0%,100%{box-shadow:0 0 0 rgba(201,164,76,0)}50%{box-shadow:0 0 22px rgba(201,164,76,.3)}}
+  .app-row.recommended .app-info{min-width:0}
+  .app-row.recommended .app-logo{width:58px;height:58px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.6)}
+  .app-row.recommended .app-name{font-size:16px}
+  .st-bar{padding:10px 16px 4px}
+  .st-dots{position:relative;display:flex;justify-content:space-between;align-items:center;margin:0 4px}
+  .st-dots::before{content:"";position:absolute;right:11px;left:11px;top:50%;height:2px;background:#262626;transform:translateY(-50%)}
+  .st-fill{position:absolute;right:11px;top:50%;height:2px;max-width:calc(100% - 22px);background:linear-gradient(270deg,#f3d98b,#c9a44c);transform:translateY(-50%);transition:width .35s ease}
+  .st-dots span{position:relative;z-index:1;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:#141414;color:#777;border:1.5px solid #333;transition:all .25s}
+  .st-dots span.on{background:linear-gradient(135deg,#f3d98b,#c9a44c);color:#000;border-color:transparent;transform:scale(1.08)}
+  .st-count{font-size:11px;color:#888;margin-top:8px;text-align:center}
+  .steps-box li{cursor:pointer;border-radius:10px;padding:6px 6px;margin:0 -6px 4px;transition:background .2s;-webkit-tap-highlight-color:transparent;flex-wrap:wrap}
+  .steps-box li:active{background:#161616}
+  .steps-box li span{flex:1}
+  .steps-box li em{font-style:normal;font-size:10px;color:#555;align-self:center}
+  .steps-box li.done::before{content:"✓";background:#4ade80;color:#000}
+  .steps-box li.done span{color:#777;text-decoration:line-through;text-decoration-color:#444}
+  .steps-box li.done em{display:none}
+  .st-done{display:none;margin:0 16px 14px;padding:14px;border-radius:14px;text-align:center;background:radial-gradient(120% 140% at 50% 0%,rgba(74,222,128,.14),rgba(74,222,128,.03));border:1px solid rgba(74,222,128,.35)}
+  .st-done.show{display:block;animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+  .st-done-ic{font-size:26px;margin-bottom:4px}
+  .st-done b{display:block;color:#4ade80;font-size:14px;margin-bottom:8px}
+  .st-done a{display:inline-block;font-size:12px;font-weight:700;color:#ccc;text-decoration:none;border:1px solid #333;border-radius:20px;padding:6px 14px}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -1379,22 +1409,49 @@
 
   document.querySelectorAll('.apps-panel').forEach(function(panel){
     var id=panel.id.replace('panel-','');
+    var recGroup=null, rowIdx=0;
     panel.querySelectorAll('.app-row').forEach(function(row){
+      row.style.setProperty('--d',(rowIdx++*70)+'ms');
       var nm=row.querySelector('.app-name'); if(!nm) return;
       var name=nm.textContent.trim();
       var rec=recommended[id]||'', rp=rec.split('|');
-      if(rp[0]===name && (!rp[1] || row.textContent.indexOf(rp[1])>-1)){ row.classList.add('recommended'); var b=document.createElement('span'); b.className='rec-badge'; b.textContent='⭐ ننصح فيه'; nm.appendChild(b); }
+      if(rp[0]===name && (!rp[1] || row.textContent.indexOf(rp[1])>-1)){ row.classList.add('recommended'); var b=document.createElement('span'); b.className='rec-badge'; b.textContent='⭐ ننصح فيه'; nm.appendChild(b); recGroup=[row]; }
       var st=steps[id+'|'+name];
       if(!st && name==='Downloader'){ var m=row.textContent.match(/(\d{5,})/); if(m) st=dlSteps(m[1]); }
       if(!st) return;
       var btn=document.createElement('button'); btn.type='button'; btn.className='steps-toggle'; btn.setAttribute('aria-expanded','false');
       btn.innerHTML='<span>📋 طريقة التفعيل خطوة بخطوة</span><span class="chev">‹</span>';
       var box=document.createElement('div'); box.className='steps-box';
-      var ol=document.createElement('ol'); st.forEach(function(t){ var li=document.createElement('li'); li.textContent=t; ol.appendChild(li); });
+      var bar=document.createElement('div'); bar.className='st-bar';
+      var dots=document.createElement('div'); dots.className='st-dots';
+      var fill=document.createElement('i'); fill.className='st-fill'; dots.appendChild(fill);
+      st.forEach(function(_,k){ var d=document.createElement('span'); d.textContent=k+1; dots.appendChild(d); });
+      var cnt=document.createElement('div'); cnt.className='st-count';
+      bar.appendChild(dots); bar.appendChild(cnt); box.appendChild(bar);
+      var ol=document.createElement('ol');
+      st.forEach(function(t){ var li=document.createElement('li'); li.setAttribute('role','checkbox'); li.setAttribute('aria-checked','false'); li.tabIndex=0;
+        var tx=document.createElement('span'); tx.textContent=t; var hint=document.createElement('em'); hint.textContent='اضغط إذا خلصت';
+        li.appendChild(tx); li.appendChild(hint); ol.appendChild(li); });
       box.appendChild(ol);
-      btn.addEventListener('click',function(){ var open=btn.getAttribute('aria-expanded')==='true'; btn.setAttribute('aria-expanded',String(!open)); box.style.maxHeight=open?'0px':box.scrollHeight+'px'; });
+      var done=document.createElement('div'); done.className='st-done';
+      var dmsg=encodeURIComponent('السلام عليكم، سويت خطوات '+name+' على '+(names[id]||'جهازي')+' وواجهت مشكلة');
+      done.innerHTML='<div class="st-done-ic">🎉</div><b>جاهز! استمتع بالمشاهدة</b><a href="https://wa.me/'+WA+'?text='+dmsg+'" target="_blank" rel="noopener">واجهت مشكلة؟ كلمنا</a>';
+      box.appendChild(done);
+      var lis=[].slice.call(ol.children), spans=[].slice.call(dots.querySelectorAll('span'));
+      function upd(){ var n=lis.filter(function(l){return l.classList.contains('done')}).length;
+        spans.forEach(function(sp,k){ sp.classList.toggle('on',k<n); });
+        fill.style.width=(st.length>1?(Math.max(n-1,0)/(st.length-1))*100:100)+'%';
+        cnt.textContent=n===st.length?'✓ كل الخطوات تمت':(n+' من '+st.length+' خطوات');
+        done.classList.toggle('show',n===st.length);
+        if(btn.getAttribute('aria-expanded')==='true') box.style.maxHeight=box.scrollHeight+40+'px'; }
+      lis.forEach(function(li){ function tg(){ li.classList.toggle('done'); li.setAttribute('aria-checked',String(li.classList.contains('done'))); upd(); }
+        li.addEventListener('click',tg); li.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();} }); });
+      upd();
+      btn.addEventListener('click',function(){ var open=btn.getAttribute('aria-expanded')==='true'; btn.setAttribute('aria-expanded',String(!open)); box.style.maxHeight=open?'0px':box.scrollHeight+40+'px'; });
       row.insertAdjacentElement('afterend',box); row.insertAdjacentElement('afterend',btn);
+      if(recGroup&&recGroup[0]===row){ recGroup.push(btn,box); }
     });
+    if(recGroup){ var first=panel.querySelector('.app-row'); if(first!==recGroup[0]){ var par=first.parentNode; recGroup.forEach(function(el){ par.insertBefore(el,first); }); } }
     var foot=document.createElement('div'); foot.className='panel-foot';
     var msg=encodeURIComponent('السلام عليكم، أحتاج مساعدة في التفعيل على '+(names[id]||'جهازي'));
     foot.innerHTML='<a class="pf-help" href="https://wa.me/'+WA+'?text='+msg+'" target="_blank" rel="noopener">💬 تحتاج مساعدة؟ كلمنا واتساب</a>'+
