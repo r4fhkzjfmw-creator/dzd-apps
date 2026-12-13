@@ -1503,11 +1503,13 @@
   var recommended={samsung:'0Player',lg:'0Player',android:'Downloader|4999084',apple:'VAR Player',windows:'DZD',mac:'VAR Player'};
   var login=['افتح التطبيق واكتب كود الخادم 1177 (تقدر تنسخه من الزر الأصفر)','أدخل اسم المستخدم وكلمة المرور من رسالة اشتراكك','اضغط دخول واستمتع بالمشاهدة'];
   var ZP=['حمّل تطبيق 0Player من متجر الشاشة وافتحه','اضغط على الأيقونة اللي يمين الجرس','اضغط على Portal code','أول خانة: اكتب أي اسم','ثاني خانة: كود التفعيل 61496782','ثالث خانة: اسم المستخدم من رسالة اشتراكك','رابع خانة: كلمة المرور من رسالة اشتراكك','اضغط Save','ارجع للخلف واضغط «إعادة تحميل» واستمتع 🎉'];
+  var NX=['أول خانة: اكتب أي اسم','اسم المستخدم من رسالة اشتراكك','الرقم السري من رسالة اشتراكك','الخادم: 1177','اضغط دخول واستمتع 🎉'];
+  var SH=['أول خانة: اكتب أي اسم','الخادم: 1177','اسم المستخدم من رسالة اشتراكك','الرقم السري من رسالة اشتراكك','اضغط دخول واستمتع 🎉'];
   var steps={
-    'android|NEXT+':['حمّل التطبيق من Google Play'].concat(login),
-    'android|Stream House':['حمّل التطبيق من الزر'].concat(login),
-    'windows|NEXT+':['حمّل التطبيق من Microsoft Store'].concat(login),
-    'windows|Stream House':['حمّل التطبيق من Microsoft Store'].concat(login),
+    'android|NEXT+':['حمّل التطبيق من Google Play وافتحه'].concat(NX),
+    'android|Stream House':['حمّل التطبيق من الزر وافتحه'].concat(SH),
+    'windows|NEXT+':['حمّل التطبيق من Microsoft Store وافتحه'].concat(NX),
+    'windows|Stream House':['حمّل التطبيق من Microsoft Store وافتحه'].concat(SH),
     'windows|DZD':['حمّل التطبيق من Microsoft Store وثبّته','افتح التطبيق وسجّل دخول ببيانات اشتراكك'],
     'samsung|0Player':ZP,
     'lg|0Player':ZP,
