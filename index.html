@@ -168,7 +168,9 @@
   .app-row.recommended{position:relative;padding:18px 20px;background:linear-gradient(90deg,rgba(201,164,76,.10),rgba(201,164,76,.02) 75%)}
   .app-row.recommended::after{content:"";position:absolute;inset:6px 8px;border-radius:14px;border:1px solid rgba(201,164,76,.5);pointer-events:none;animation:recGlow 2.6s ease-in-out infinite}
   @keyframes recGlow{0%,100%{box-shadow:0 0 0 rgba(201,164,76,0)}50%{box-shadow:0 0 22px rgba(201,164,76,.3)}}
-  .app-row.recommended .app-info{min-width:0}
+  .app-row.recommended{flex-wrap:wrap;row-gap:12px}
+  .app-row.recommended .app-info{flex:1 1 100%}
+  .app-row.recommended .app-actions{flex:1 1 100%;min-width:0}
   .app-row.recommended .app-logo{width:58px;height:58px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.6)}
   .app-row.recommended .app-name{font-size:16px}
   .st-bar{padding:10px 16px 4px}
@@ -552,10 +554,10 @@
     <div class="app-row">
       <div class="app-info">
         <div class="app-logo">
-          <img src="img/home.png" alt="Home" loading="lazy">
+          <img src="img/home.png" alt="Stream House" loading="lazy">
         </div>
         <div class="app-text">
-          <div class="app-name">Home</div>
+          <div class="app-name">Stream House</div>
           <div class="app-store">متاح على Google Play</div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
             <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الخادم: 1177</span>
@@ -622,7 +624,7 @@
     <div class="app-row">
       <div class="app-info">
         <div class="app-logo">
-          <img src="https://i.ibb.co/YF1Yc5tN/IMG-0993.jpg" alt="VAR Player" loading="lazy" onerror="this.parentElement.innerHTML='<div style='width:52px;height:52px;border-radius:13px;background:#141414;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#ff5555;'>VAR</div>'">
+          <img src="https://i.ibb.co/YF1Yc5tN/IMG-0993.jpg" alt="VAR Player" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:#141414;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#ff5555;\'>VAR</div>'">
         </div>
         <div class="app-text">
           <div class="app-name">VAR Player</div>
@@ -675,10 +677,10 @@
     <div class="app-row">
       <div class="app-info">
         <div class="app-logo">
-          <img src="img/home.png" alt="Home" loading="lazy">
+          <img src="img/home.png" alt="Stream House" loading="lazy">
         </div>
         <div class="app-text">
-          <div class="app-name">Home</div>
+          <div class="app-name">Stream House</div>
           <div class="app-store">متاح على Microsoft Store</div>
           <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
             <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الخادم: 1177</span>
@@ -745,7 +747,7 @@
     <div class="app-row">
       <div class="app-info">
         <div class="app-logo">
-          <img src="https://i.ibb.co/YF1Yc5tN/IMG-0993.jpg" alt="VAR Player" loading="lazy" onerror="this.parentElement.innerHTML='<div style='width:52px;height:52px;border-radius:13px;background:#141414;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#ff5555;'>VAR</div>'">
+          <img src="https://i.ibb.co/YF1Yc5tN/IMG-0993.jpg" alt="VAR Player" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:#141414;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#ff5555;\'>VAR</div>'">
         </div>
         <div class="app-text">
           <div class="app-name">VAR Player</div>
@@ -1401,9 +1403,9 @@
   var login=['افتح التطبيق واكتب كود الخادم 1177 (تقدر تنسخه من الزر الأصفر)','أدخل اسم المستخدم وكلمة المرور من رسالة اشتراكك','اضغط دخول واستمتع بالمشاهدة'];
   var steps={
     'android|NEXT+':['حمّل التطبيق من Google Play'].concat(login),
-    'android|Home':['حمّل التطبيق من الزر'].concat(login),
+    'android|Stream House':['حمّل التطبيق من الزر'].concat(login),
     'windows|NEXT+':['حمّل التطبيق من Microsoft Store'].concat(login),
-    'windows|Home':['حمّل التطبيق من Microsoft Store'].concat(login),
+    'windows|Stream House':['حمّل التطبيق من Microsoft Store'].concat(login),
     'windows|DZD':['حمّل التطبيق من Microsoft Store وثبّته','افتح التطبيق وسجّل دخول ببيانات اشتراكك'],
     'browser|المتصفح':['اضغط «افتح الرابط» من أي متصفح','سجّل دخول ببيانات اشتراكك']
   };
