@@ -256,6 +256,20 @@
   @keyframes tap{50%{transform:scale(.94)}}
   .confetti{position:fixed;top:-10px;width:8px;height:14px;z-index:10000;pointer-events:none;border-radius:2px;animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
+
+  /* tap effects */
+  .device-btn{position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.34,1.56,.64,1),border-color .2s,background .2s}
+  .device-btn:active{transform:scale(.95)}
+  .device-btn .dev-icon{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+  .device-btn.active .dev-icon{transform:translateY(-3px) scale(1.06);box-shadow:0 8px 22px rgba(255,255,255,.12),0 0 0 2px rgba(255,255,255,.18)}
+  .device-btn.active::after{content:"✓";position:absolute;top:8px;left:8px;width:18px;height:18px;border-radius:50%;background:#fff;color:#000;font-size:11px;font-weight:900;display:grid;place-items:center;animation:pop .35s cubic-bezier(.34,1.56,.64,1)}
+  .device-btn.bounce .dev-icon{animation:iconBounce .55s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes iconBounce{0%{transform:scale(1)}30%{transform:scale(.82) rotate(-6deg)}60%{transform:scale(1.14) rotate(4deg)}100%{transform:translateY(-3px) scale(1.06)}}
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.22);transform:scale(0);animation:ripple .6s ease-out forwards;pointer-events:none}
+  @keyframes ripple{to{transform:scale(4);opacity:0}}
+  .app-logo{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+  .app-logo.spin{animation:logoPop .6s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes logoPop{0%{transform:scale(1)}35%{transform:scale(.85) rotate(-8deg)}70%{transform:scale(1.12) rotate(6deg)}100%{transform:scale(1)}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -1574,7 +1588,7 @@
     var sb=SB[id]; var anchor=hd;
     if(sb){ var el=document.createElement('div'); el.className='sec-bn'; el.style.setProperty('--c',sb[3]);
       el.innerHTML='<div class="big">'+sb[0]+'</div><h4>'+sb[1]+'</h4><p>'+sb[2]+'</p>'; hd.insertAdjacentElement('afterend',el); anchor=el; }
-    if(id!=='browser'){
+    if(false){
       var d=document.createElement('details'); d.className='creds';
       d.innerHTML='<summary>🔑 احفظ بيانات اشتراكك وانسخها بسرعة <span>‹</span></summary><div class="cb">'+
         (SERVER[id]?'<div><label>رقم الخادم</label><div class="fr"><input value="1177" readonly><button type="button" data-c="s">نسخ</button></div></div>':'')+
@@ -1634,6 +1648,20 @@
         row=row||p; row.scrollIntoView({behavior:'smooth',block:'center'}); row.classList.add('flash');
         if(st.f){ var t=row.nextElementSibling; if(t&&t.classList.contains('steps-toggle')&&t.getAttribute('aria-expanded')!=='true') t.click(); } },500); }; }
   window.dzQuiz={open:q1};
+})();
+</script>
+
+<script>
+(function(){
+  function ripple(el,e){ var r=el.getBoundingClientRect(), d=Math.max(r.width,r.height), sp=document.createElement('span'); sp.className='ripple';
+    var x=(e.clientX||r.left+r.width/2)-r.left-d/2, y=(e.clientY||r.top+r.height/2)-r.top-d/2;
+    sp.style.cssText='width:'+d+'px;height:'+d+'px;left:'+x+'px;top:'+y+'px'; el.appendChild(sp); setTimeout(function(){sp.remove()},650); }
+  document.addEventListener('click',function(e){
+    var db=e.target.closest('.device-btn');
+    if(db){ ripple(db,e); db.classList.remove('bounce'); void db.offsetWidth; db.classList.add('bounce'); setTimeout(function(){db.classList.remove('bounce')},600); try{navigator.vibrate&&navigator.vibrate(10)}catch(x){} }
+    var lg=e.target.closest('.app-logo');
+    if(lg){ lg.classList.remove('spin'); void lg.offsetWidth; lg.classList.add('spin'); }
+  });
 })();
 </script>
 </body>
