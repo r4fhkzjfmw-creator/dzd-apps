@@ -479,7 +479,7 @@
       <div class="bn-glow"></div>
       <div class="bn-body">
         <span class="bn-tag">جديد</span>
-        <div class="bn-title">تطبيق <span class="ltr">DZD</span> صار في <span class="ltr">Microsoft Store</span></div>
+        <div class="bn-title">تطبيق <span class="ltr">DZD VAULT</span> صار في <span class="ltr">Microsoft Store</span></div>
         <div class="bn-sub">ثبّته على الكمبيوتر بضغطة</div>
         <span class="bn-cta">حمّله الحين ←</span>
       </div>
@@ -866,7 +866,7 @@
           <img src="img/dz-logo.png" alt="DZD" loading="lazy">
         </div>
         <div class="app-text">
-          <div class="app-name">DZD</div>
+          <div class="app-name">DZD VAULT</div>
           <div class="app-store">متاح على Microsoft Store</div>
         </div>
       </div>
@@ -1619,7 +1619,7 @@
 
   var WA='966547293316';
   var names={samsung:'شاشة Samsung',lg:'شاشة LG',android:'جهاز أندرويد',apple:'آيفون / آيباد',windows:'كمبيوتر ويندوز',mac:'جهاز ماك',browser:'المتصفح'};
-  var recommended={samsung:'0Player',lg:'0Player',android:'Downloader|4999084',apple:'VAR Player',windows:'DZD',mac:'VAR Player'};
+  var recommended={samsung:'0Player',lg:'0Player',android:'Downloader|4999084',apple:'VAR Player',windows:'DZD VAULT',mac:'VAR Player'};
   var login=['افتح التطبيق واكتب كود الخادم 1177 (تقدر تنسخه من الزر الأصفر)','أدخل اسم المستخدم وكلمة المرور من رسالة اشتراكك','اضغط دخول واستمتع بالمشاهدة'];
   var ZP=['حمّل تطبيق 0Player من متجر الشاشة وافتحه','اضغط على الأيقونة اللي يمين الجرس','اضغط على Portal code','أول خانة: اكتب أي اسم','ثاني خانة: كود التفعيل 61496782','ثالث خانة: اسم المستخدم من رسالة اشتراكك','رابع خانة: كلمة المرور من رسالة اشتراكك','اضغط Save','ارجع للخلف واضغط «إعادة تحميل» واستمتع 🎉'];
   var NX=['أول خانة: اكتب أي اسم','اسم المستخدم من رسالة اشتراكك','الرقم السري من رسالة اشتراكك','الخادم: 1177','اضغط دخول واستمتع 🎉'];
@@ -1630,7 +1630,7 @@
     'android|Stream House':['حمّل التطبيق من الزر وافتحه'].concat(SH),
     'windows|NEXT+':['حمّل التطبيق من Microsoft Store وافتحه'].concat(NX),
     'windows|Stream House':['حمّل التطبيق من Microsoft Store وافتحه'].concat(SH),
-    'windows|DZD':['حمّل التطبيق من Microsoft Store وثبّته','افتح التطبيق وسجّل دخول ببيانات اشتراكك'],
+    'windows|DZD VAULT':['حمّل التطبيق من Microsoft Store وثبّته','افتح التطبيق وسجّل دخول ببيانات اشتراكك'],
     'apple|VAR Player':['حمّل VAR Player من App Store وافتحه'].concat(VR),
     'mac|VAR Player':['حمّل VAR Player من App Store على الماك وافتحه'].concat(VR),
     'samsung|0Player':ZP,
@@ -1709,7 +1709,7 @@
   window.dzModal={open:function(html){body.innerHTML=html;M.classList.add('open');},close:function(){M.classList.remove('open');body.innerHTML='';}};
 
   // ---- news bar (edit NEWS to change) ----
-  var NEWS={id:'n1',tag:'جديد',text:'تطبيق DZD صار متاح على Microsoft Store',href:'#windows'};
+  var NEWS={id:'n1',tag:'جديد',text:'تطبيق DZD VAULT صار متاح على Microsoft Store',href:'#windows'};
   var dismissed=false; try{dismissed=localStorage.getItem('dzd_news')===NEWS.id}catch(e){}
   var hero=document.querySelector('.hero');
   if(false&&hero&&!dismissed){ var nb=document.createElement('div'); nb.className='news-bar';
@@ -1780,7 +1780,7 @@
 
   // ---- quiz ----
   var DEV=[['samsung','📺 سامسونج'],['lg','📺 LG'],['android','📱 أندرويد'],['apple','🍎 آيفون / آيباد'],['windows','💻 ويندوز'],['mac','💻 ماك'],['browser','🌐 متصفح بس']];
-  var PICK={android:{easy:['Downloader','4999084'],quality:['NEXT+']},windows:{easy:['DZD'],quality:['Stream House']}};
+  var PICK={android:{easy:['Downloader','4999084'],quality:['NEXT+']},windows:{easy:['DZD VAULT'],quality:['Stream House']}};
   var REC={samsung:'0Player',lg:'0Player',apple:'VAR Player',mac:'VAR Player',browser:'المتصفح'};
   var st={};
   function q1(){ st={}; dzModal.open('<h3>وش جهازك؟</h3><div class="qn">سؤال 1 من 3</div><div class="dz-opts">'+DEV.map(function(d){return '<button data-d="'+d[0]+'">'+d[1]+'</button>'}).join('')+'</div>');
@@ -1950,7 +1950,7 @@
 <script>
 (function(){
   /* ---- "جديد" badges: name|panel and expiry date (YYYY-MM-DD) ---- */
-  var NEW=[['windows','DZD','2026-12-27'],['windows','Stream House','2026-12-27'],['android','Stream House','2026-12-27']];
+  var NEW=[['windows','DZD VAULT','2026-12-27'],['windows','Stream House','2026-12-27'],['android','Stream House','2026-12-27']];
   var today=new Date().toISOString().slice(0,10);
   NEW.forEach(function(n){ if(today>n[2]) return; var p=document.getElementById('panel-'+n[0]); if(!p) return;
     p.querySelectorAll('.app-row .app-name').forEach(function(el){ if(el.firstChild&&el.firstChild.textContent.trim()===n[1]&&!el.querySelector('.new-badge')){ var b=document.createElement('span'); b.className='new-badge'; b.textContent='جديد'; el.appendChild(b); } }); });
