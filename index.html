@@ -162,8 +162,7 @@
   .bn-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
   .bn-dots button{width:7px;height:7px;border-radius:7px;border:0;background:#333;padding:0;cursor:pointer;transition:all .25s}
   .bn-dots button.on{width:20px;background:#C0C0C0}
-  .rec-badge{display:inline-flex;align-items:center;gap:4px;margin-inline-start:6px;font-size:10px;font-weight:800;color:#000;background:linear-gradient(90deg,#f3d98b,#c9a44c);border-radius:20px;padding:2px 8px;vertical-align:middle}
-  .app-row.recommended{background:linear-gradient(90deg,rgba(201,164,76,.07),transparent 70%)}
+  .rec-badge{display:inline-flex;align-items:center;gap:4px;margin-inline-start:6px;font-size:10px;font-weight:800;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.8);border-radius:20px;padding:2px 8px;vertical-align:middle}
   .steps-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 32px);margin:2px 16px 12px;background:#161616;border:1.5px solid #2a2a2a;border-radius:14px;color:#fff;font:inherit;font-size:14px;font-weight:700;padding:12px 16px;cursor:pointer;transition:transform .15s}
   .steps-toggle:active{transform:scale(.98)}
   .steps-toggle .chev{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#000;font-size:18px;font-weight:900;line-height:1;transition:transform .3s;animation:nudge 1.8s ease-in-out 3}
@@ -183,8 +182,8 @@
   /* steps progress + featured + stagger */
   .apps-panel.visible .app-row{animation:rowIn .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
   @keyframes rowIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  .app-row.recommended{position:relative;padding:18px 20px;background:linear-gradient(90deg,rgba(201,164,76,.10),rgba(201,164,76,.02) 75%)}
-  .app-row.recommended::after{content:"";position:absolute;inset:6px 8px;border-radius:14px;border:1px solid rgba(201,164,76,.5);pointer-events:none;box-shadow:0 0 18px rgba(201,164,76,.18)}
+  .app-row.recommended{position:relative;padding:18px 20px;background:transparent!important}
+  .app-row.recommended::after{content:"";position:absolute;inset:6px 8px;border-radius:14px;border:1.5px solid rgba(255,255,255,.75);pointer-events:none;box-shadow:0 0 16px rgba(255,255,255,.08)}
   @keyframes recGlow{0%,100%{box-shadow:0 0 0 rgba(201,164,76,0)}50%{box-shadow:0 0 22px rgba(201,164,76,.3)}}
   .app-row.recommended{flex-wrap:wrap;row-gap:12px}
   .app-row.recommended .app-info{flex:1 1 100%}
