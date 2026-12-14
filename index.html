@@ -364,6 +364,15 @@
   .st-tips span{flex:none}
   .guides{max-width:700px;margin:24px auto 10px;padding:0 16px}.guides h3{font-size:14px;color:#aaa;margin-bottom:10px}.guides div{display:flex;flex-wrap:wrap;gap:8px}.guides a{font-size:12px;color:#ddd;text-decoration:none;background:#141414;border:1px solid #262626;border-radius:20px;padding:6px 12px}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  .app-card{margin:10px 8px 0;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:rgba(255,255,255,.03);overflow:hidden}
+  .app-card+.app-card{margin-top:12px}
+  .app-card .app-row{border-bottom:0!important;padding:14px 10px;gap:8px}
+  .app-card .app-info{min-width:0}
+  .app-card .app-actions{min-width:118px}
+  .app-card .steps-toggle{width:calc(100% - 20px);margin-left:10px;margin-right:10px}
+  .app-card.rec{border:1.5px solid rgba(255,255,255,.75);box-shadow:0 0 16px rgba(255,255,255,.06)}
+  .app-card .app-row.recommended::after{display:none}
+  .app-card .steps-toggle{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -2027,6 +2036,15 @@
   else { a.textContent='EN'; a.href='#'; a.addEventListener('click',function(e){ e.preventDefault(); location.href='https://apps-dzd--tv-com.translate.goog/'+location.search.replace(/^\?/,'?')+(location.search?'&':'?')+'_x_tr_sl=ar&_x_tr_tl=en&_x_tr_hl=en'+location.hash; }); }
   hd.insertBefore(a,hd.children[1]||null);
 })();
+</script>
+<script>
+(function(){function wrap(){document.querySelectorAll('.app-row').forEach(function(r){
+ if(r.parentNode.classList&&r.parentNode.classList.contains('app-card'))return;
+ var c=document.createElement('div');c.className='app-card'+(r.classList.contains('recommended')?' rec':'');
+ r.parentNode.insertBefore(c,r);var n=r.nextElementSibling;c.appendChild(r);
+ while(n&&!n.classList.contains('app-row')&&(n.classList.contains('steps-toggle')||n.classList.contains('steps-box'))){var x=n.nextElementSibling;c.appendChild(n);n=x;}
+});}
+if(document.readyState==='complete')setTimeout(wrap,50);else window.addEventListener('load',function(){setTimeout(wrap,50)});})();
 </script>
 </body>
 </html>
