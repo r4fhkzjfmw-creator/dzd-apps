@@ -212,8 +212,11 @@
   .st-done a{display:inline-block;font-size:12px;font-weight:700;color:#ccc;text-decoration:none;border:1px solid #333;border-radius:20px;padding:6px 14px}
 
   /* ===== v2 extras ===== */
-  #panel-apple .app-actions>a.app-btn,#panel-mac .app-actions>a.app-btn{order:2}
-  #panel-apple .app-actions>div,#panel-mac .app-actions>div{margin-top:0!important}
+  #panel-apple .app-actions>a.app-btn{order:2}
+  #panel-apple .app-actions>div{margin-top:0!important}
+  .apple-tabs{display:flex;gap:6px;margin:10px 16px 4px;overflow-x:auto}
+  .apple-tab{flex:1;white-space:nowrap;background:#1a1a1a;border:1.5px solid #2a2a2a;color:#cfcfcf;border-radius:10px;padding:9px 8px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer}
+  .apple-tab.active{background:#2a2a2a;border-color:#c0c0c0;color:#fff}
   .hero{position:relative;isolation:isolate;overflow:hidden}
   .hero-fx{position:absolute;inset:0;z-index:-1;pointer-events:none}
   .hero-fx i{position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(70px);opacity:.22;animation:blob 14s ease-in-out infinite alternate}
@@ -585,7 +588,7 @@
           </button>
           <button onclick="wizardDirect('apple')" style="width:100%;display:flex;align-items:center;gap:12px;background:#1a1a1a;border:1.5px solid #2a2a2a;border-radius:12px;padding:13px 16px;cursor:pointer;text-align:right;font-family:inherit;transition:all 0.15s;" onmouseover="this.style.borderColor='#555'" onmouseout="this.style.borderColor='#2a2a2a'">
             <img src="img/apps/IMG-9219.webp" style="width:36px;height:36px;border-radius:10px;object-fit:contain;background:#f5f5f7;padding:4px;flex-shrink:0;">
-            <span style="font-size:13px;font-weight:700;color:#fff;">آيفون / آيباد</span>
+            <span style="font-size:13px;font-weight:700;color:#fff;">أجهزة Apple (آيفون / آيباد / ماك)</span>
           </button>
           <button onclick="wizardDirect('windows')" style="width:100%;display:flex;align-items:center;gap:12px;background:#1a1a1a;border:1.5px solid #2a2a2a;border-radius:12px;padding:13px 16px;cursor:pointer;text-align:right;font-family:inherit;transition:all 0.15s;" onmouseover="this.style.borderColor='#555'" onmouseout="this.style.borderColor='#2a2a2a'">
             <span style="font-size:22px;">💻</span>
@@ -681,7 +684,7 @@
         <img src="img/apps/IMG-9219.webp" style="width:46px;height:46px;object-fit:contain;border-radius:12px;background:#f5f5f7;padding:4px;" alt="Apple" loading="lazy">
       </div>
       <div class="dev-name">Apple</div>
-      <div class="dev-sub">iPhone & iPad</div>
+      <div class="dev-sub" style="min-height:28px;">iPhone · iPad · TV · Mac</div>
     </div>
     <div class="device-btn" onclick="selectDevice('lg', event)">
       <div class="dev-icon" style="background:#fff;overflow:hidden;">
@@ -699,21 +702,7 @@
       <div class="dev-sub">أجهزة الكمبيوتر</div>
     </div>
 
-    <div class="device-btn" onclick="selectDevice('mac', event)">
-      <div class="dev-icon" style="background:#f5f5f7;overflow:hidden;">
-        <img src="img/apps/IMG-9219.webp" style="width:46px;height:46px;object-fit:contain;border-radius:12px;background:#f5f5f7;padding:4px;" alt="Mac" loading="lazy">
-      </div>
-      <div class="dev-name">Mac</div>
-      <div class="dev-sub">لابتوبات ماك</div>
-    </div>
 
-    <div class="device-btn" onclick="selectDevice('browser', event)">
-      <div class="dev-icon" style="overflow:hidden;">
-        <img src="img/dz-logo.png" style="width:46px;height:46px;object-fit:cover;border-radius:12px;" alt="DZD" loading="lazy">
-      </div>
-      <div class="dev-name">المتصفح</div>
-      <div class="dev-sub" style="min-height:28px;">شاهد من المتصفح مباشرة</div>
-    </div>
   </div>
 
   <!-- ===== Samsung ===== -->
@@ -847,6 +836,13 @@
       </div>
     </div>
 
+    <div class="apple-tabs">
+      <button class="apple-tab active" data-g="iphone" onclick="appleTab('iphone')">آيفون / آيباد</button>
+      <button class="apple-tab" data-g="tv" onclick="appleTab('tv')">Apple TV</button>
+      <button class="apple-tab" data-g="macnew" onclick="appleTab('macnew')">ماك جديد</button>
+      <button class="apple-tab" data-g="macold" onclick="appleTab('macold')">ماك قديم</button>
+    </div>
+    <div class="apple-grp" data-g="iphone">
     <div class="app-row">
       <div class="app-info">
         <div class="app-logo">
@@ -872,7 +868,71 @@
         </div>
       </div>
     </div>
-
+    </div>
+    <div class="apple-grp" data-g="tv" style="display:none">
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="img/home.png" alt="Stream House" loading="lazy">
+        </div>
+        <div class="app-text">
+          <div class="app-name">Stream House</div>
+          <div class="app-store">متاح على متجر Apple TV</div>
+          <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الخادم: 1177</span>
+            <button onclick="navigator.clipboard.writeText('1177');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
+          </div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <div style="width:100%;box-sizing:border-box;background:#151515;border:1px solid #2b2b2b;border-radius:10px;padding:10px 12px;text-align:right;line-height:1.9;">
+          <div style="font-size:11px;font-weight:800;color:#fff;margin-bottom:4px;">طريقة التفعيل</div>
+          <div style="font-size:10px;color:#cfcfcf;">أول خانة: <b style="color:#fff;">اكتب أي اسم</b></div>
+          <div style="font-size:10px;color:#cfcfcf;">الخادم: <b style="color:#facc15;">1177</b></div>
+          <div style="font-size:10px;color:#cfcfcf;">اسم المستخدم: <b style="color:#fff;">معلومات اشتراكك</b></div>
+          <div style="font-size:10px;color:#cfcfcf;">الرقم السري: <b style="color:#fff;">معلومات اشتراكك</b></div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="apple-grp" data-g="macnew" style="display:none">
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo">
+          <img src="img/apps/IMG-0993.webp" alt="VAR Player" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:#141414;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#ff5555;\'>VAR</div>'">
+        </div>
+        <div class="app-text">
+          <div class="app-name">VAR Player</div>
+          <div class="app-store">متاح على App Store</div>
+          <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
+            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الكود: 1177</span>
+            <button onclick="navigator.clipboard.writeText('1177');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
+          </div>
+        </div>
+      </div>
+      <div class="app-actions">
+        <a href="https://apps.apple.com/sa/app/var-player-unlock-your-world/id6477530321?l=ar" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
+        <div style="width:100%;box-sizing:border-box;background:#151515;border:1px solid #2b2b2b;border-radius:10px;padding:10px 12px;margin-top:6px;text-align:right;line-height:1.9;">
+          <div style="font-size:11px;font-weight:800;color:#fff;margin-bottom:4px;">طريقة التفعيل</div>
+          <div style="font-size:10px;color:#cfcfcf;">الكود: <b style="color:#facc15;">1177</b></div>
+          <div style="font-size:10px;color:#cfcfcf;">خانة الرابط: <b style="color:#fff;">اسمك</b></div>
+          <div style="font-size:10px;color:#cfcfcf;">اسم المستخدم: <b style="color:#fff;">معلومات اشتراكك</b></div>
+          <div style="font-size:10px;color:#cfcfcf;">كلمة المرور: <b style="color:#fff;">معلومات اشتراكك</b></div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="apple-grp" data-g="macold" style="display:none">
+    <div class="app-row">
+      <div class="app-info">
+        <div class="app-logo"><div style="width:52px;height:52px;border-radius:13px;background:#1c1c1e;display:flex;align-items:center;justify-content:center;font-size:24px;">💻</div></div>
+        <div class="app-text">
+          <div class="app-name">للماك القديم</div>
+          <div class="app-store">رابط التطبيق قريباً</div>
+        </div>
+      </div>
+    </div>
+    </div>
   </div>
 
   <!-- ===== Windows ===== -->
@@ -962,42 +1022,6 @@
 
   </div>
 
-  <!-- ===== Mac ===== -->
-  <div class="apps-panel" id="panel-mac">
-    <div class="apps-panel-header">
-      <div class="apps-panel-title">
-        <img src="img/apps/IMG-9219.webp" style="width:24px;height:24px;object-fit:cover;border-radius:6px;background:#f5f5f7;" loading="lazy"> تطبيقات Mac <span style="background:rgba(192,192,192,0.15);color:#c0c0c0;border:1px solid rgba(192,192,192,0.3);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:600;">Mac</span>
-      </div>
-    </div>
-
-    <div class="app-row">
-      <div class="app-info">
-        <div class="app-logo">
-          <img src="img/apps/IMG-0993.webp" alt="VAR Player" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\'width:52px;height:52px;border-radius:13px;background:#141414;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#ff5555;\'>VAR</div>'">
-        </div>
-        <div class="app-text">
-          <div class="app-name">VAR Player</div>
-          <div class="app-store">متاح على App Store</div>
-          <div style="margin-top:5px;display:flex;align-items:center;gap:6px;">
-            <span style="display:inline-flex;font-size:10px;color:#facc15;font-weight:700;white-space:nowrap;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);border-radius:6px;padding:2px 7px;">⚠️ الكود: 1177</span>
-            <button onclick="navigator.clipboard.writeText('1177');this.style.background='rgba(74,222,128,0.15)';this.style.borderColor='rgba(74,222,128,0.5)';this.style.color='#4ade80';this.textContent='تم ✓';setTimeout(()=>{this.style.background='rgba(250,204,21,0.1)';this.style.borderColor='rgba(250,204,21,0.4)';this.style.color='#facc15';this.textContent='نسخ'},1500)" style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.4);color:#facc15;border-radius:6px;padding:3px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;">نسخ</button>
-          </div>
-        </div>
-      </div>
-      <div class="app-actions">
-        <a href="https://apps.apple.com/sa/app/var-player-unlock-your-world/id6477530321?l=ar" target="_blank" class="app-btn">⬇ تحميل التطبيق</a>
-        <div style="width:100%;box-sizing:border-box;background:#151515;border:1px solid #2b2b2b;border-radius:10px;padding:10px 12px;margin-top:6px;text-align:right;line-height:1.9;">
-          <div style="font-size:11px;font-weight:800;color:#fff;margin-bottom:4px;">طريقة التفعيل</div>
-          <div style="font-size:10px;color:#cfcfcf;">الكود: <b style="color:#facc15;">1177</b></div>
-          <div style="font-size:10px;color:#cfcfcf;">خانة الرابط: <b style="color:#fff;">اسمك</b></div>
-          <div style="font-size:10px;color:#cfcfcf;">اسم المستخدم: <b style="color:#fff;">معلومات اشتراكك</b></div>
-          <div style="font-size:10px;color:#cfcfcf;">كلمة المرور: <b style="color:#fff;">معلومات اشتراكك</b></div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
   <!-- ===== LG TV ===== -->
   <div class="apps-panel" id="panel-lg">
     <div class="apps-panel-header">
@@ -1027,31 +1051,6 @@
       </div>
     </div>
 
-
-  </div>
-
-  <!-- ===== Browser ===== -->
-  <div class="apps-panel" id="panel-browser">
-    <div class="apps-panel-header">
-      <div class="apps-panel-title">
-        <img src="img/dz-logo.png" style="width:24px;height:24px;object-fit:cover;border-radius:6px;" loading="lazy"> المشاهدة من المتصفح <span style="background:rgba(192,192,192,0.15);color:#c0c0c0;border:1px solid rgba(192,192,192,0.3);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:600;">Browser</span>
-      </div>
-    </div>
-
-    <div class="app-row">
-      <div class="app-info">
-        <div class="app-logo">
-          <img src="img/dz-logo.png" alt="DZD" loading="lazy">
-        </div>
-        <div class="app-text">
-          <div class="app-name">DZD VAULT</div>
-          <div class="app-store">من المتصفح — بدون تحميل، يشتغل من أي جهاز</div>
-        </div>
-      </div>
-      <div class="app-actions">
-        <a href="http://ibo8888.space" target="_blank" class="app-btn">🌐 افتح الرابط</a>
-      </div>
-    </div>
 
   </div>
 
@@ -1327,9 +1326,7 @@
     lg: 'قسم LG TV',
     android: 'قسم Android',
     apple: 'قسم Apple',
-    windows: 'قسم Microsoft',
-    mac: 'قسم Mac',
-    browser: 'قسم المتصفح'
+    windows: 'قسم Microsoft'
   };
 
   function wizardShow(stepId) {
@@ -1344,6 +1341,7 @@
     }
   }
 
+  function appleTab(g){ document.querySelectorAll('#panel-apple .apple-grp').forEach(function(e){e.style.display=e.dataset.g===g?'':'none'}); document.querySelectorAll('#panel-apple .apple-tab').forEach(function(b){b.classList.toggle('active',b.dataset.g===g)}); }
   function wizardStep2(type) { wizardShow('wizardStep2'); }
   function wizardStep3() { wizardShow('wizardStep3'); }
   function wizardBack() { wizardShow('wizardStep1'); }
@@ -1356,8 +1354,7 @@
       lg: 'img/apps/IMG-9224.webp',
       android: 'img/apps/IMG-9244.webp',
       apple: 'img/apps/IMG-9219.webp',
-      windows: 'img/apps/IMG-9241.webp',
-      mac: 'img/apps/IMG-9219.webp'
+      windows: 'img/apps/IMG-9241.webp'
     };
     document.getElementById('wizardResultImg').src = images[section] || '';
     document.getElementById('wizardResultText').textContent = 'القسم المناسب لك: ' + label;
@@ -1642,8 +1639,8 @@
   }
 
   var WA='966547293316';
-  var names={samsung:'شاشة Samsung',lg:'شاشة LG',android:'جهاز أندرويد',apple:'آيفون / آيباد',windows:'كمبيوتر ويندوز',mac:'جهاز ماك',browser:'المتصفح'};
-  var recommended={samsung:'0Player',lg:'0Player',android:'Downloader|4999084',apple:'VAR Player',windows:'DZD VAULT',mac:'VAR Player'};
+  var names={samsung:'شاشة Samsung',lg:'شاشة LG',android:'جهاز أندرويد',apple:'آيفون / آيباد',windows:'كمبيوتر ويندوز'};
+  var recommended={samsung:'0Player',lg:'0Player',android:'Downloader|4999084',apple:'VAR Player',windows:'DZD VAULT'};
   var login=['افتح التطبيق واكتب كود الخادم 1177 (تقدر تنسخه من الزر الأصفر)','أدخل اسم المستخدم وكلمة المرور من رسالة اشتراكك','اضغط دخول واستمتع بالمشاهدة'];
   var ZP=['حمّل تطبيق 0Player من متجر الشاشة وافتحه','اضغط على الأيقونة اللي يمين الجرس','اضغط على Portal code','أول خانة: اكتب أي اسم','ثاني خانة: كود التفعيل 61496782','ثالث خانة: اسم المستخدم من رسالة اشتراكك','رابع خانة: كلمة المرور من رسالة اشتراكك','اضغط Save','ارجع للخلف واضغط «إعادة تحميل» واستمتع 🎉'];
   var NX=['أول خانة: اكتب أي اسم','اسم المستخدم من رسالة اشتراكك','الرقم السري من رسالة اشتراكك','الخادم: 1177','اضغط دخول واستمتع 🎉'];
@@ -1655,11 +1652,10 @@
     'windows|NEXT+':['حمّل التطبيق من Microsoft Store وافتحه'].concat(NX),
     'windows|Stream House':['حمّل التطبيق من Microsoft Store وافتحه'].concat(SH),
     'windows|DZD VAULT':['حمّل التطبيق من Microsoft Store وثبّته','افتح التطبيق وسجّل دخول ببيانات اشتراكك'],
+    'apple|Stream House':['افتح التطبيق على Apple TV'].concat(SH),
     'apple|VAR Player':['حمّل VAR Player من App Store وافتحه'].concat(VR),
-    'mac|VAR Player':['حمّل VAR Player من App Store على الماك وافتحه'].concat(VR),
     'samsung|0Player':ZP,
     'lg|0Player':ZP,
-    'browser|DZD VAULT':['اضغط «افتح الرابط» من أي متصفح','سجّل دخول ببيانات اشتراكك']
   };
   function dlSteps(code){ return ['حمّل تطبيق Downloader من Google Play وافتحه','في خانة البحث اللي فوق اكتب كود التحميل '+code,'اضغط Go','انتظر 5 ثواني لين يبدأ التحميل','إذا طلع لك تنبيه: اضغط «التفاصيل» ثم «تثبيت على أي حال»','انتظر كم دقيقة لين يتثبت التطبيق','افتح التطبيق وسجّل دخول ببيانات اشتراكك 🎉']; }
 
@@ -1671,7 +1667,7 @@
       var nm=row.querySelector('.app-name'); if(!nm) return;
       var name=nm.textContent.trim();
       var rec=recommended[id]||'', rp=rec.split('|');
-      if(rp[0]===name && (!rp[1] || row.textContent.indexOf(rp[1])>-1)){ row.classList.add('recommended'); var b=document.createElement('span'); b.className='rec-badge'; b.textContent='⭐ ننصح فيه'; nm.appendChild(b); recGroup=[row]; }
+      if(!recGroup && rp[0]===name && (!rp[1] || row.textContent.indexOf(rp[1])>-1)){ row.classList.add('recommended'); var b=document.createElement('span'); b.className='rec-badge'; b.textContent='⭐ ننصح فيه'; nm.appendChild(b); recGroup=[row]; }
       var st=steps[id+'|'+name];
       if(!st && name==='Downloader'){ var m=row.textContent.match(/(\d{5,})/); if(m) st=dlSteps(m[1]); }
       if(!st) return;
@@ -1753,11 +1749,9 @@
   var SB={samsung:['📺','شاهد على شاشة سامسونج','نزّل التطبيق من متجر الشاشة وفعّل اشتراكك بدقيقة','#1a2a55'],
     lg:['📺','شاهد على شاشة LG','نزّل التطبيق من LG Content Store وفعّل بسهولة','#4a1424'],
     android:['📱','أندرويد وأجهزة TV Box','جوال، تابلت، أو رسيفر أندرويد — كلها تشتغل','#173a1f'],
-    apple:['🍎','آيفون وآيباد','نزّل التطبيق من App Store واكتب بياناتك','#2a2a2a'],
-    windows:['💻','كمبيوتر ويندوز','تطبيقات رسمية من Microsoft Store','#10263a'],
-    mac:['💻','أجهزة ماك','نفس تطبيق الآيفون يشتغل على الماك','#2a2a2a'],
-    browser:['🌐','من المتصفح مباشرة','بدون تحميل أي تطبيق','#1f1f1f']};
-  var SERVER={android:1,apple:1,windows:1,mac:1};
+    apple:['🍎','أجهزة Apple','آيفون، آيباد، Apple TV، وماك — اختر جهازك من الأعلى','#2a2a2a'],
+    windows:['💻','كمبيوتر ويندوز','تطبيقات رسمية من Microsoft Store','#10263a']};
+  var SERVER={android:1,apple:1,windows:1};
   var creds={u:'',p:''}; try{var c=JSON.parse(localStorage.getItem('dzd_creds')||'{}');creds.u=c.u||'';creds.p=c.p||''}catch(e){}
   function saveCreds(){ try{localStorage.setItem('dzd_creds',JSON.stringify(creds))}catch(e){} document.querySelectorAll('.creds input[data-k]').forEach(function(i){ if(document.activeElement!==i) i.value=creds[i.dataset.k]; }); }
   function copy(t,btn){ if(!t){ btn.textContent='فاضي'; setTimeout(function(){btn.textContent='نسخ'},1000); return; } navigator.clipboard.writeText(t).then(function(){ var o=btn.textContent; btn.textContent='تم ✓'; setTimeout(function(){btn.textContent=o},1200); }); }
@@ -1808,9 +1802,9 @@
     qrLib.addEventListener('load',draw); qrLib.addEventListener('error',function(){ var b=document.getElementById('qrBox'); if(b) b.textContent='تعذّر تحميل الكود'; }); }
 
   // ---- quiz ----
-  var DEV=[['samsung','📺 سامسونج'],['lg','📺 LG'],['android','📱 أندرويد'],['apple','🍎 آيفون / آيباد'],['windows','💻 ويندوز'],['mac','💻 ماك'],['browser','🌐 متصفح بس']];
+  var DEV=[['samsung','📺 سامسونج'],['lg','📺 LG'],['android','📱 أندرويد'],['apple','🍎 Apple (آيفون / آيباد / ماك)'],['windows','💻 ويندوز']];
   var PICK={android:{easy:['Downloader','4999084'],quality:['NEXT+']},windows:{easy:['DZD VAULT'],quality:['Stream House']}};
-  var REC={samsung:'0Player',lg:'0Player',apple:'VAR Player',mac:'VAR Player',browser:'المتصفح'};
+  var REC={samsung:'0Player',lg:'0Player',apple:'VAR Player'};
   var st={};
   function q1(){ st={}; dzModal.open('<h3>وش جهازك؟</h3><div class="qn">سؤال 1 من 3</div><div class="dz-opts">'+DEV.map(function(d){return '<button data-d="'+d[0]+'">'+d[1]+'</button>'}).join('')+'</div>');
     body.querySelectorAll('[data-d]').forEach(function(b){ b.onclick=function(){ st.d=b.dataset.d; q2(); }; }); }
@@ -1987,10 +1981,8 @@
   var TIPS={samsung:'إذا لم تجد التطبيق: تأكد إن شاشتك سامسونج موديل 2022 إلى 2027، لأن التطبيق يتحمل على الشاشات الحديثة بس.',
     lg:'إذا لم تجد التطبيق: تأكد إن شاشتك LG موديل 2016 إلى 2027، لأن التطبيق يتحمل على الشاشات الحديثة بس.',
     android:'إذا طلع لك تنبيه «مصادر غير معروفة» فعّل السماح لتطبيق Downloader من الإعدادات.',
-    apple:'بعد التثبيت إذا التطبيق طلب إذن الشبكة المحلية اضغط «سماح».',
-    windows:'تطبيقات Microsoft Store تتحدث تلقائياً، فما تحتاج تنزّلها من جديد.',
-    mac:'لازم يكون الماك بشريحة Apple (M1 أو أحدث) عشان يشتغل تطبيق الآيفون.',
-    browser:'استخدم كروم أو سفاري بآخر تحديث لأفضل تجربة.'};
+    apple:'بعد التثبيت إذا التطبيق طلب إذن الشبكة المحلية اضغط «سماح». الماك الجديد يعني بشريحة Apple (M1 أو أحدث).',
+    windows:'تطبيقات Microsoft Store تتحدث تلقائياً، فما تحتاج تنزّلها من جديد.'};
   Object.keys(TIPS).forEach(function(id){ var p=document.getElementById('panel-'+id); if(!p) return; var anchor=p.querySelector('.sec-bn')||p.querySelector('.apps-panel-header'); if(!anchor) return;
     var t=document.createElement('div'); t.className='tip'; t.innerHTML='<span class="ti">💡</span><div><b>نصيحة: </b>'+TIPS[id]+'</div>'; anchor.insertAdjacentElement('afterend',t); });
 })();
